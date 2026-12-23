@@ -1,11 +1,504 @@
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#nav');
+const languageButtons = document.querySelectorAll('.language-option');
+const textElements = document.querySelectorAll('[data-i18n]');
+const translations = {
+  pt: {
+    'page.title': 'Benedito — Desenvolvedor Web',
+    'page.description': 'Portefólio de Benedito, desenvolvedor web júnior em Luanda. Conheça projetos de websites, aplicações web e soluções digitais.',
+    'page.locale': 'pt_AO',
+    'page.imageAlt': 'Retrato de Benedito',
+    'language.label': 'Idioma',
+    'menu.open': 'Abrir menu',
+    'menu.close': 'Fechar menu',
+    'nav.label': 'Navegação principal',
+    'nav.about': 'Sobre',
+    'nav.skills': 'Competências',
+    'nav.projects': 'Projetos',
+    'nav.contact': 'Contacto ↗',
+    'hero.availability': 'DISPONÍVEL PARA OPORTUNIDADES',
+    'hero.titleLine1': 'Transformo ideias',
+    'hero.titleLine2': 'experiências digitais.',
+    'hero.description': 'Sou Benedito, desenvolvedor web júnior em Luanda, Angola. Crio websites e aplicações web responsivas, com interfaces claras e funcionalidades pensadas para necessidades concretas.',
+    'hero.projectsLink': 'Explorar projetos',
+    'hero.contactLink': 'Entrar em contacto',
+    'hero.cvLink': 'Ver CV ↗',
+    'hero.field': 'DESENVOLVIMENTO WEB · FRONT-END',
+    'profile.alt': 'Fotografia de Benedito',
+    'profile.caption': 'BENEDITO · DESENVOLVEDOR WEB',
+    'code.role': "'Desenvolvedor Web'",
+    'code.mindset': "'Sempre a aprender'",
+    'code.footer': '● A CONSTRUIR COM PROPÓSITO',
+    'hero.tag.clean': '✳ Código limpo',
+    'hero.tag.projects': '↗ Projetos práticos',
+    'about.label': '01 / SOBRE MIM',
+    'about.titleLine1': 'Curioso por natureza.',
+    'about.titleLine2': 'Criador por escolha.',
+    'about.paragraph1': 'Tenho interesse em transformar ideias e necessidades em experiências digitais simples e funcionais. Os projetos deste portefólio incluem interfaces web, catálogos, integrações com bases de dados e funcionalidades de gestão.',
+    'about.paragraph2': 'Aprendo sobretudo através da prática: construo e revejo projetos enquanto aprofundo boas práticas, responsividade e ferramentas de desenvolvimento.',
+    'about.fact1': 'Aprendizagem contínua',
+    'about.fact2': 'Foco em soluções práticas',
+    'about.fact3': 'Atenção à experiência do utilizador',
+    'skills.label': '02 / COMPETÊNCIAS',
+    'skills.titleLine1': 'Ferramentas que uso',
+    'skills.titleLine2': 'para construir.',
+    'skills.description': 'Conhecimentos que aplico nos meus projetos e continuo a aprofundar.',
+    'skills.frontendTitle': 'Front-end',
+    'skills.frontendDescription': 'HTML5 · CSS3 · JavaScript · Design responsivo',
+    'skills.frameworksTitle': 'Frameworks',
+    'skills.learning': '(em aprendizagem)',
+    'skills.backendTitle': 'Back-end e dados',
+    'skills.backendDescription': 'Supabase · Autenticação · Base de dados',
+    'skills.toolsTitle': 'Ferramentas',
+    'skills.toolsDescription': 'Git · GitHub · VS Code · WordPress',
+    'projects.label': '03 / PROJETOS SELECIONADOS',
+    'projects.titleLine1': 'Projetos',
+    'projects.titleLine2': 'em destaque.',
+    'projects.description': 'Projetos publicados, demonstrações e trabalho em desenvolvimento para diferentes necessidades de negócio.',
+    'project.roleLabel': 'Papel:',
+    'project.viewSite': 'Ver projeto ↗',
+    'project.viewDemo': 'Ver demonstração ↗',
+    'project.viewCode': 'Ver código ↗',
+    'project.demoStatus': '● DEMONSTRAÇÃO',
+    'project.solune.type': '01 — COMÉRCIO ONLINE',
+    'project.solune.status': '● NO AR',
+    'project.solune.caption': 'SOLUNE / PERFUMES',
+    'project.solune.description': 'Loja online de perfumes em Angola. Plataforma de comércio eletrónico com catálogo de produtos e área administrativa para apoiar a gestão da loja.',
+    'project.solune.role': 'Desenvolvimento web e integração de dados.',
+    'project.luvafrio.type': '02 — PLATAFORMA WEB',
+    'project.luvafrio.status': '● EM DESENVOLVIMENTO',
+    'project.luvafrio.caption': 'LUVAFRIO / CLIMATIZAÇÃO',
+    'project.luvafrio.description': 'Plataforma em desenvolvimento para apresentar os serviços de refrigeração e climatização da LUVAFRIO.',
+    'project.luvafrio.role': 'Desenvolvimento web em curso.',
+    'project.luvafrio.disabled': 'Em desenvolvimento',
+    'project.sharptech.type': '03 — TECNOLOGIA',
+    'project.sharptech.status': '● PUBLICADO',
+    'project.sharptech.caption': 'SHARPTECH / SOLUÇÕES DIGITAIS',
+    'project.sharptech.description': 'Site institucional publicado no GitHub Pages para apresentar os serviços de desenvolvimento web e soluções digitais da SharpTech.',
+    'project.sharptech.role': 'Desenvolvimento do site institucional.',
+    'project.pizza.type': '04 — PIZZARIA',
+    'project.pizza.status': '● NO AR',
+    'project.pizza.caption': 'PIZZARIA / LUANDA',
+    'project.pizza.description': 'Experiência de encomenda com menu por categorias, personalização de pizzas, carrinho e pedidos pelo WhatsApp.',
+    'project.pizza.role': 'Desenvolvimento do menu e do fluxo de encomenda.',
+    'project.bumba.type': '05 — OURIVESARIA',
+    'project.bumba.caption': 'BUMBA BWEH / LUANDA',
+    'project.bumba.description': 'Site demonstrativo de ourivesaria com catálogo de joias filtrável, avaliação de peças e contacto pelo WhatsApp.',
+    'project.bumba.role': 'Desenvolvimento do catálogo e do formulário de avaliação.',
+    'project.sovip.type': '06 — VIAGENS',
+    'project.sovip.caption': 'SOVIP TRAVEL / ANGOLA',
+    'project.sovip.description': 'Site demonstrativo de viagens com pesquisa de pacotes, destinos em destaque e reservas iniciadas pelo WhatsApp.',
+    'project.sovip.role': 'Desenvolvimento da pesquisa de pacotes e do fluxo de reserva.',
+    'cv.label': '04 / CURRÍCULO',
+    'cv.profileLabel': 'PERFIL PROFISSIONAL',
+    'cv.name': 'Benedito Simão de Jesus',
+    'cv.role': 'Desenvolvedor Web Júnior',
+    'cv.location': 'Luanda, Angola',
+    'cv.summaryLabel': 'Resumo profissional',
+    'cv.summary': 'Desenvolvedor web júnior com cerca de dois anos de experiência freelance independente, criando websites para clientes e produtos digitais práticos. Experiência em desenvolvimento front-end, funcionalidades com Supabase e projetos de backend em Python e IoT. Interessado em criar aplicações web fiáveis e centradas no utilizador, enquanto continuo a evoluir no ecossistema web moderno.',
+    'cv.skillsLabel': 'Competências técnicas',
+    'cv.skillFrontendLabel': 'Front-end',
+    'cv.skillFrontend': 'HTML5, CSS3, JavaScript, design responsivo',
+    'cv.skillBackendLabel': 'Backend e APIs',
+    'cv.skillBackend': 'Python 3.11, FastAPI, APIs REST, C',
+    'cv.skillDataLabel': 'Bases de dados e mensagens',
+    'cv.skillData': 'PostgreSQL, TimescaleDB, Redis, Supabase, MQTT (Mosquitto, paho-mqtt)',
+    'cv.skillToolsLabel': 'Ferramentas e plataformas',
+    'cv.skillTools': 'Git, GitHub, Docker, Linux, Windows, Termux',
+    'cv.skillSystemsLabel': 'Sistemas e segurança',
+    'cv.skillSystems': 'TLS/mTLS, Zigbee, LoRaWAN, Zephyr',
+    'cv.skillLearningLabel': 'Em desenvolvimento',
+    'cv.skillLearning': 'React e desenvolvimento full-stack moderno',
+    'cv.experienceLabel': 'Experiência profissional',
+    'cv.experienceTitle': 'Desenvolvedor Web Freelance · Independente · cerca de 2 anos',
+    'cv.experience1': 'Criação e entrega independente de websites, em contacto direto com clientes.',
+    'cv.experience2': 'Utilização de plataformas freelance, incluindo Freelancer e Clickworker, para encontrar e entregar trabalho remoto.',
+    'cv.experience3': 'Gestão da implementação dos projetos e da entrega ao cliente.',
+    'cv.projectsLabel': 'Projetos selecionados',
+    'cv.projectSolune': 'Loja online para uma empresa angolana de perfumes. Desenvolvimento da experiência de comércio eletrónico e integração do Supabase para autenticação e dados, incluindo funções de cliente e administrador.',
+    'cv.projectLuvafrio': 'Plataforma digital para uma empresa de refrigeração e climatização, com website público e funcionalidades administrativas para operações do negócio.',
+    'cv.projectSip': 'Conceito de plataforma para controlo de iluminação pública numa rede mesh, concebido para resiliência e eficiência energética. Inclui funcionamento local de contingência, mensagens MQTT protegidas e uma API REST em Python.',
+    'cv.projectUln': 'Ferramenta multiplataforma para avaliações de vulnerabilidades autorizadas em Kali Linux, Termux e Windows, com requisito de autorização explícita.',
+    'cv.educationLabel': 'Formação',
+    'cv.education': 'Curso de Software e Desenvolvimento Web — MTTPS, 2022',
+    'cv.languagesLabel': 'Idiomas',
+    'cv.languages': 'Português — nativo · Inglês — B1',
+    'cv.printHint': 'Podes imprimir esta página ou escolher «Guardar como PDF».',
+    'cv.print': 'Imprimir / Guardar PDF',
+    'cv.download': 'Descarregar CV original (.docx)',
+    'contact.label': '05 / CONTACTO',
+    'contact.eyebrow': 'VAMOS CONVERSAR',
+    'contact.titleLine1': 'Uma boa ideia começa',
+    'contact.titleLine2': 'com uma conversa.',
+    'contact.description': 'Estou disponível para oportunidades em desenvolvimento web, colaborações e projetos que precisem de uma presença digital clara e funcional.',
+    'contact.group': 'Contactos',
+    'contact.email': 'Enviar email',
+    'footer.message': 'Feito com intenção.',
+    'footer.backToTop': 'Voltar ao topo ↑'
+  },
+  en: {
+    'page.title': 'Benedito — Junior Web Developer',
+    'page.description': 'Portfolio of Benedito, a junior web developer in Luanda. Explore websites, web applications and digital solutions.',
+    'page.locale': 'en_US',
+    'page.imageAlt': 'Portrait of Benedito',
+    'language.label': 'Language',
+    'menu.open': 'Open menu',
+    'menu.close': 'Close menu',
+    'nav.label': 'Main navigation',
+    'nav.about': 'About',
+    'nav.skills': 'Skills',
+    'nav.projects': 'Projects',
+    'nav.contact': 'Contact ↗',
+    'hero.availability': 'OPEN TO OPPORTUNITIES',
+    'hero.titleLine1': 'I turn ideas into',
+    'hero.titleLine2': 'digital experiences.',
+    'hero.description': 'I’m Benedito, a junior web developer based in Luanda, Angola. I build responsive websites and web applications with clear interfaces and features designed to meet real needs.',
+    'hero.projectsLink': 'Explore projects',
+    'hero.contactLink': 'Get in touch',
+    'hero.cvLink': 'View CV ↗',
+    'hero.field': 'WEB DEVELOPMENT · FRONT-END',
+    'profile.alt': 'Portrait of Benedito',
+    'profile.caption': 'BENEDITO · WEB DEVELOPER',
+    'code.role': "'Web Developer'",
+    'code.mindset': "'Always learning'",
+    'code.footer': '● BUILDING WITH PURPOSE',
+    'hero.tag.clean': '✳ Clean code',
+    'hero.tag.projects': '↗ Practical projects',
+    'about.label': '01 / ABOUT ME',
+    'about.titleLine1': 'Curious by nature.',
+    'about.titleLine2': 'Creator by choice.',
+    'about.paragraph1': 'I enjoy turning ideas and needs into simple, functional digital experiences. The projects in this portfolio include web interfaces, catalogs, database integrations and management features.',
+    'about.paragraph2': 'I learn by building: I create and refine projects while developing my skills in good practices, responsive design and modern development tools.',
+    'about.fact1': 'Continuous learning',
+    'about.fact2': 'Practical problem-solving',
+    'about.fact3': 'Focus on user experience',
+    'skills.label': '02 / SKILLS',
+    'skills.titleLine1': 'Tools I use',
+    'skills.titleLine2': 'to build.',
+    'skills.description': 'Skills I apply in my projects and continue to develop.',
+    'skills.frontendTitle': 'Front-end',
+    'skills.frontendDescription': 'HTML5 · CSS3 · JavaScript · Responsive design',
+    'skills.frameworksTitle': 'Frameworks',
+    'skills.learning': '(currently learning)',
+    'skills.backendTitle': 'Back-end & data',
+    'skills.backendDescription': 'Supabase · Authentication · Databases',
+    'skills.toolsTitle': 'Tools',
+    'skills.toolsDescription': 'Git · GitHub · VS Code · WordPress',
+    'projects.label': '03 / SELECTED PROJECTS',
+    'projects.titleLine1': 'Selected',
+    'projects.titleLine2': 'projects.',
+    'projects.description': 'Live websites, demos and work in progress for a range of business needs.',
+    'project.roleLabel': 'Role:',
+    'project.viewSite': 'View project ↗',
+    'project.viewDemo': 'View demo ↗',
+    'project.viewCode': 'View code ↗',
+    'project.demoStatus': '● DEMO',
+    'project.solune.type': '01 — E-COMMERCE',
+    'project.solune.status': '● LIVE',
+    'project.solune.caption': 'SOLUNE / PERFUMES',
+    'project.solune.description': 'Online perfume store in Angola, with a product catalog and an admin area to support store management.',
+    'project.solune.role': 'Web development and data integration.',
+    'project.luvafrio.type': '02 — WEB PLATFORM',
+    'project.luvafrio.status': '● IN DEVELOPMENT',
+    'project.luvafrio.caption': 'LUVAFRIO / HVAC',
+    'project.luvafrio.description': 'A platform in development to present LUVAFRIO’s refrigeration and air-conditioning services.',
+    'project.luvafrio.role': 'Web development in progress.',
+    'project.luvafrio.disabled': 'In development',
+    'project.sharptech.type': '03 — DIGITAL SOLUTIONS',
+    'project.sharptech.status': '● PUBLISHED',
+    'project.sharptech.caption': 'SHARPTECH / DIGITAL SOLUTIONS',
+    'project.sharptech.description': 'A company website published on GitHub Pages to present SharpTech’s web development and digital solution services.',
+    'project.sharptech.role': 'Development of the company website.',
+    'project.pizza.type': '04 — PIZZERIA',
+    'project.pizza.status': '● LIVE',
+    'project.pizza.caption': 'PIZZERIA / LUANDA',
+    'project.pizza.description': 'An ordering experience with a category-based menu, pizza customization, a cart and WhatsApp orders.',
+    'project.pizza.role': 'Development of the menu and ordering flow.',
+    'project.bumba.type': '05 — JEWELLERY',
+    'project.bumba.caption': 'BUMBA BWEH / LUANDA',
+    'project.bumba.description': 'A demonstration website for a jewellery shop, with a filterable catalog, item valuation and WhatsApp contact.',
+    'project.bumba.role': 'Development of the catalog and valuation form.',
+    'project.sovip.type': '06 — TRAVEL',
+    'project.sovip.caption': 'SOVIP TRAVEL / ANGOLA',
+    'project.sovip.description': 'A travel website demo with package search, featured destinations and bookings started through WhatsApp.',
+    'project.sovip.role': 'Development of the package search and booking flow.',
+    'cv.label': '04 / CV',
+    'cv.profileLabel': 'PROFESSIONAL PROFILE',
+    'cv.name': 'Benedito Simão de Jesus',
+    'cv.role': 'Junior Web Developer',
+    'cv.location': 'Luanda, Angola',
+    'cv.summaryLabel': 'Professional summary',
+    'cv.summary': 'Junior Web Developer with around two years of independent freelance experience, building websites for clients and practical digital products. Experienced in front-end development, Supabase-backed features, and Python-based backend and IoT projects. Interested in building reliable, user-focused web applications while continuing to grow across the modern web stack.',
+    'cv.skillsLabel': 'Technical skills',
+    'cv.skillFrontendLabel': 'Frontend',
+    'cv.skillFrontend': 'HTML5, CSS3, JavaScript, responsive web design',
+    'cv.skillBackendLabel': 'Backend & APIs',
+    'cv.skillBackend': 'Python 3.11, FastAPI, REST APIs, C',
+    'cv.skillDataLabel': 'Databases & messaging',
+    'cv.skillData': 'PostgreSQL, TimescaleDB, Redis, Supabase, MQTT (Mosquitto, paho-mqtt)',
+    'cv.skillToolsLabel': 'Tools & platforms',
+    'cv.skillTools': 'Git, GitHub, Docker, Linux, Windows, Termux',
+    'cv.skillSystemsLabel': 'Systems & security',
+    'cv.skillSystems': 'TLS/mTLS, Zigbee, LoRaWAN, Zephyr',
+    'cv.skillLearningLabel': 'Currently developing',
+    'cv.skillLearning': 'React and modern full-stack web development',
+    'cv.experienceLabel': 'Professional experience',
+    'cv.experienceTitle': 'Freelance Web Developer · Self-employed · around 2 years',
+    'cv.experience1': 'Built and delivered websites independently, working directly with clients.',
+    'cv.experience2': 'Used freelance platforms, including Freelancer and Clickworker, to source and deliver remote work.',
+    'cv.experience3': 'Handled project implementation and client-facing delivery as an independent developer.',
+    'cv.projectsLabel': 'Selected projects',
+    'cv.projectSolune': 'E-commerce website for an Angolan perfume business. Developed the online store experience and integrated Supabase for authentication and application data, including customer and administrator roles.',
+    'cv.projectLuvafrio': 'Digital platform for a refrigeration and air-conditioning business, including a public-facing website and administrative functionality for business operations.',
+    'cv.projectSip': 'Smart public lighting platform concept for a mesh network, designed for resilience and energy efficiency. Includes local fail-safe operation, protected MQTT messaging and a Python REST API.',
+    'cv.projectUln': 'Cross-platform tool for authorized vulnerability assessments on Kali Linux, Termux and Windows, requiring explicit authorization.',
+    'cv.educationLabel': 'Education',
+    'cv.education': 'Software and Web Development Course — MTTPS, 2022',
+    'cv.languagesLabel': 'Languages',
+    'cv.languages': 'Portuguese — native · English — B1',
+    'cv.printHint': 'Print this page or choose “Save as PDF” in the print dialog.',
+    'cv.print': 'Print / Save as PDF',
+    'cv.download': 'Download original CV (.docx)',
+    'contact.label': '05 / CONTACT',
+    'contact.eyebrow': 'LET’S TALK',
+    'contact.titleLine1': 'A good idea starts',
+    'contact.titleLine2': 'with a conversation.',
+    'contact.description': 'I’m open to web development opportunities, collaborations and projects that need a clear, functional digital presence.',
+    'contact.group': 'Contact links',
+    'contact.email': 'Send email',
+    'footer.message': 'Made with intention.',
+    'footer.backToTop': 'Back to top ↑'
+  },
+  fr: {
+    'page.title': 'Benedito — Développeur web junior',
+    'page.description': 'Portfolio de Benedito, développeur web junior à Luanda. Découvrez des sites web, des applications et des solutions numériques.',
+    'page.locale': 'fr_FR',
+    'page.imageAlt': 'Portrait de Benedito',
+    'language.label': 'Langue',
+    'menu.open': 'Ouvrir le menu',
+    'menu.close': 'Fermer le menu',
+    'nav.label': 'Navigation principale',
+    'nav.about': 'À propos',
+    'nav.skills': 'Compétences',
+    'nav.projects': 'Projets',
+    'nav.contact': 'Contact ↗',
+    'hero.availability': 'OUVERT AUX OPPORTUNITÉS',
+    'hero.titleLine1': 'Je transforme les idées en',
+    'hero.titleLine2': 'expériences numériques.',
+    'hero.description': 'Je suis Benedito, développeur web junior à Luanda, en Angola. Je crée des sites et applications web adaptatifs, avec des interfaces claires et des fonctionnalités pensées pour des besoins concrets.',
+    'hero.projectsLink': 'Découvrir les projets',
+    'hero.contactLink': 'Me contacter',
+    'hero.cvLink': 'Voir mon CV ↗',
+    'hero.field': 'DÉVELOPPEMENT WEB · FRONT-END',
+    'profile.alt': 'Portrait de Benedito',
+    'profile.caption': 'BENEDITO · DÉVELOPPEUR WEB',
+    'code.role': "'Développeur web'",
+    'code.mindset': "'Toujours en apprentissage'",
+    'code.footer': '● CRÉER AVEC UN OBJECTIF',
+    'hero.tag.clean': '✳ Code soigné',
+    'hero.tag.projects': '↗ Projets concrets',
+    'about.label': '01 / À PROPOS',
+    'about.titleLine1': 'Curieux de nature.',
+    'about.titleLine2': 'Créateur par choix.',
+    'about.paragraph1': 'J’aime transformer des idées et des besoins en expériences numériques simples et fonctionnelles. Les projets de ce portfolio comprennent des interfaces web, des catalogues, des intégrations de bases de données et des fonctionnalités de gestion.',
+    'about.paragraph2': 'J’apprends surtout en pratiquant : je construis et améliore des projets tout en approfondissant les bonnes pratiques, le design adaptatif et les outils de développement.',
+    'about.fact1': 'Apprentissage continu',
+    'about.fact2': 'Solutions pratiques',
+    'about.fact3': 'Attention à l’expérience utilisateur',
+    'skills.label': '02 / COMPÉTENCES',
+    'skills.titleLine1': 'Les outils que j’utilise',
+    'skills.titleLine2': 'pour créer.',
+    'skills.description': 'Des compétences que j’applique à mes projets et que je continue à développer.',
+    'skills.frontendTitle': 'Front-end',
+    'skills.frontendDescription': 'HTML5 · CSS3 · JavaScript · Design adaptatif',
+    'skills.frameworksTitle': 'Frameworks',
+    'skills.learning': '(en cours d’apprentissage)',
+    'skills.backendTitle': 'Back-end et données',
+    'skills.backendDescription': 'Supabase · Authentification · Bases de données',
+    'skills.toolsTitle': 'Outils',
+    'skills.toolsDescription': 'Git · GitHub · VS Code · WordPress',
+    'projects.label': '03 / PROJETS SÉLECTIONNÉS',
+    'projects.titleLine1': 'Projets',
+    'projects.titleLine2': 'à découvrir.',
+    'projects.description': 'Sites publiés, démonstrations et projets en cours pour répondre à différents besoins professionnels.',
+    'project.roleLabel': 'Rôle :',
+    'project.viewSite': 'Voir le projet ↗',
+    'project.viewDemo': 'Voir la démo ↗',
+    'project.viewCode': 'Voir le code ↗',
+    'project.demoStatus': '● DÉMONSTRATION',
+    'project.solune.type': '01 — COMMERCE EN LIGNE',
+    'project.solune.status': '● EN LIGNE',
+    'project.solune.caption': 'SOLUNE / PARFUMS',
+    'project.solune.description': 'Boutique de parfums en ligne en Angola, avec un catalogue de produits et un espace d’administration pour faciliter la gestion du magasin.',
+    'project.solune.role': 'Développement web et intégration des données.',
+    'project.luvafrio.type': '02 — PLATEFORME WEB',
+    'project.luvafrio.status': '● EN COURS',
+    'project.luvafrio.caption': 'LUVAFRIO / CLIMATISATION',
+    'project.luvafrio.description': 'Plateforme en cours de développement pour présenter les services de réfrigération et de climatisation de LUVAFRIO.',
+    'project.luvafrio.role': 'Développement web en cours.',
+    'project.luvafrio.disabled': 'En cours de développement',
+    'project.sharptech.type': '03 — SOLUTIONS NUMÉRIQUES',
+    'project.sharptech.status': '● PUBLIÉ',
+    'project.sharptech.caption': 'SHARPTECH / SOLUTIONS NUMÉRIQUES',
+    'project.sharptech.description': 'Site institutionnel publié sur GitHub Pages pour présenter les services de développement web et les solutions numériques de SharpTech.',
+    'project.sharptech.role': 'Développement du site institutionnel.',
+    'project.pizza.type': '04 — PIZZERIA',
+    'project.pizza.status': '● EN LIGNE',
+    'project.pizza.caption': 'PIZZERIA / LUANDA',
+    'project.pizza.description': 'Expérience de commande avec menu par catégories, personnalisation des pizzas, panier et commandes par WhatsApp.',
+    'project.pizza.role': 'Développement du menu et du parcours de commande.',
+    'project.bumba.type': '05 — BIJOUTERIE',
+    'project.bumba.caption': 'BUMBA BWEH / LUANDA',
+    'project.bumba.description': 'Site de démonstration pour une bijouterie, avec catalogue filtrable, formulaire d’évaluation des pièces et contact par WhatsApp.',
+    'project.bumba.role': 'Développement du catalogue et du formulaire d’évaluation.',
+    'project.sovip.type': '06 — VOYAGES',
+    'project.sovip.caption': 'SOVIP TRAVEL / ANGOLA',
+    'project.sovip.description': 'Site de démonstration de voyages avec recherche de séjours, destinations à la une et réservations via WhatsApp.',
+    'project.sovip.role': 'Développement de la recherche de séjours et du parcours de réservation.',
+    'cv.label': '04 / CV',
+    'cv.profileLabel': 'PROFIL PROFESSIONNEL',
+    'cv.name': 'Benedito Simão de Jesus',
+    'cv.role': 'Développeur web junior',
+    'cv.location': 'Luanda, Angola',
+    'cv.summaryLabel': 'Résumé professionnel',
+    'cv.summary': 'Développeur web junior avec environ deux ans d’expérience freelance indépendante, à créer des sites pour des clients et des produits numériques pratiques. Expérience en développement front-end, fonctionnalités avec Supabase et projets de backend en Python et IoT. Souhaite créer des applications web fiables et centrées sur l’utilisateur tout en continuant à progresser dans l’écosystème web moderne.',
+    'cv.skillsLabel': 'Compétences techniques',
+    'cv.skillFrontendLabel': 'Front-end',
+    'cv.skillFrontend': 'HTML5, CSS3, JavaScript, design adaptatif',
+    'cv.skillBackendLabel': 'Backend et API',
+    'cv.skillBackend': 'Python 3.11, FastAPI, API REST, C',
+    'cv.skillDataLabel': 'Bases de données et messagerie',
+    'cv.skillData': 'PostgreSQL, TimescaleDB, Redis, Supabase, MQTT (Mosquitto, paho-mqtt)',
+    'cv.skillToolsLabel': 'Outils et plateformes',
+    'cv.skillTools': 'Git, GitHub, Docker, Linux, Windows, Termux',
+    'cv.skillSystemsLabel': 'Systèmes et sécurité',
+    'cv.skillSystems': 'TLS/mTLS, Zigbee, LoRaWAN, Zephyr',
+    'cv.skillLearningLabel': 'En cours de développement',
+    'cv.skillLearning': 'React et développement full-stack moderne',
+    'cv.experienceLabel': 'Expérience professionnelle',
+    'cv.experienceTitle': 'Développeur web freelance · Indépendant · environ 2 ans',
+    'cv.experience1': 'Création et livraison autonome de sites web, en contact direct avec les clients.',
+    'cv.experience2': 'Utilisation de plateformes freelance, dont Freelancer et Clickworker, pour trouver et réaliser des missions à distance.',
+    'cv.experience3': 'Prise en charge de la réalisation des projets et de leur livraison aux clients.',
+    'cv.projectsLabel': 'Projets sélectionnés',
+    'cv.projectSolune': 'Boutique en ligne pour une entreprise angolaise de parfums. Développement de l’expérience e-commerce et intégration de Supabase pour l’authentification et les données, avec des rôles client et administrateur.',
+    'cv.projectLuvafrio': 'Plateforme numérique pour une entreprise de réfrigération et de climatisation, avec un site public et des fonctionnalités administratives pour les opérations de l’entreprise.',
+    'cv.projectSip': 'Concept de plateforme d’éclairage public intelligent sur réseau maillé, conçu pour la résilience et l’efficacité énergétique. Comprend un fonctionnement local de secours, des messages MQTT protégés et une API REST en Python.',
+    'cv.projectUln': 'Outil multiplateforme pour des évaluations de vulnérabilités autorisées sous Kali Linux, Termux et Windows, avec autorisation explicite requise.',
+    'cv.educationLabel': 'Formation',
+    'cv.education': 'Cours de logiciel et développement web — MTTPS, 2022',
+    'cv.languagesLabel': 'Langues',
+    'cv.languages': 'Portugais — langue maternelle · Anglais — B1',
+    'cv.printHint': 'Imprime cette page ou choisis « Enregistrer au format PDF ».',
+    'cv.print': 'Imprimer / Enregistrer en PDF',
+    'cv.download': 'Télécharger le CV original (.docx)',
+    'contact.label': '05 / CONTACT',
+    'contact.eyebrow': 'PARLONS-EN',
+    'contact.titleLine1': 'Une bonne idée commence',
+    'contact.titleLine2': 'par une conversation.',
+    'contact.description': 'Je suis disponible pour des opportunités en développement web, des collaborations et des projets qui ont besoin d’une présence numérique claire et fonctionnelle.',
+    'contact.group': 'Liens de contact',
+    'contact.email': 'Envoyer un e-mail',
+    'footer.message': 'Réalisé avec intention.',
+    'footer.backToTop': 'Retour en haut ↑'
+  }
+};
+
+const attributeTranslations = [
+  { selector: '[data-i18n-alt]', attribute: 'alt', dataKey: 'i18nAlt' },
+  {
+    selector: '[data-i18n-aria-label]',
+    attribute: 'aria-label',
+    dataKey: 'i18nAriaLabel'
+  },
+  { selector: '[data-i18n-title]', attribute: 'title', dataKey: 'i18nTitle' }
+];
+const metadataTranslations = [
+  { selector: 'meta[name="description"]', attribute: 'content', key: 'page.description' },
+  { selector: 'meta[property="og:locale"]', attribute: 'content', key: 'page.locale' },
+  { selector: 'meta[property="og:title"]', attribute: 'content', key: 'page.title' },
+  { selector: 'meta[property="og:description"]', attribute: 'content', key: 'page.description' },
+  { selector: 'meta[property="og:image:alt"]', attribute: 'content', key: 'page.imageAlt' }
+];
+const requiredTranslationKeys = [
+  ...Array.from(textElements, element => element.dataset.i18n),
+  ...attributeTranslations.flatMap(({ selector, dataKey }) =>
+    Array.from(document.querySelectorAll(selector), element => element.dataset[dataKey])
+  ),
+  ...metadataTranslations.map(({ key }) => key),
+  'menu.open',
+  'menu.close',
+  'page.title'
+];
+
+Object.entries(translations).forEach(([language, dictionary]) => {
+  requiredTranslationKeys.forEach(key => {
+    if (!Object.prototype.hasOwnProperty.call(dictionary, key)) {
+      throw new Error(`Missing ${language} translation for "${key}".`);
+    }
+  });
+});
+
+let currentLanguage = 'pt';
+
+function setLanguage(language) {
+  const dictionary = translations[language];
+  if (!dictionary) {
+    throw new RangeError(`Unsupported language: ${language}`);
+  }
+
+  currentLanguage = language;
+  document.documentElement.lang = language;
+  document.title = dictionary['page.title'];
+
+  metadataTranslations.forEach(({ selector, attribute, key }) => {
+    document.querySelector(selector).setAttribute(attribute, dictionary[key]);
+  });
+
+  textElements.forEach(element => {
+    element.textContent = dictionary[element.dataset.i18n];
+  });
+
+  attributeTranslations.forEach(({ selector, attribute, dataKey }) => {
+    document.querySelectorAll(selector).forEach(element => {
+      element.setAttribute(attribute, dictionary[element.dataset[dataKey]]);
+    });
+  });
+
+  languageButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === language));
+  });
+
+  const menuIsOpen = nav.classList.contains('open');
+  toggle.setAttribute(
+    'aria-label',
+    dictionary[menuIsOpen ? 'menu.close' : 'menu.open']
+  );
+}
+
 toggle.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute(
+    'aria-label',
+    translations[currentLanguage][open ? 'menu.close' : 'menu.open']
+  );
 });
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-}));
+
+nav.querySelectorAll('a').forEach(link =>
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', translations[currentLanguage]['menu.open']);
+  })
+);
+
+languageButtons.forEach(button =>
+  button.addEventListener('click', () => setLanguage(button.dataset.language))
+);
+
 document.querySelector('#year').textContent = new Date().getFullYear();
+document
+  .querySelector('.cv-print-button')
+  .addEventListener('click', () => window.print());
+setLanguage('pt');

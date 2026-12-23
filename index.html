@@ -5,9 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portefólio de Benedito — Desenvolvedor Web Júnior. Projetos, competências e contacto."
+      content="Portefólio de Benedito, desenvolvedor web júnior em Luanda. Conheça projetos de websites, aplicações web e soluções digitais."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_AO" />
+    <meta property="og:title" content="Benedito — Desenvolvedor Web" />
+    <meta
+      property="og:description"
+      content="Portefólio de Benedito, desenvolvedor web júnior em Luanda. Conheça projetos de websites, aplicações web e soluções digitais."
+    />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/sharptech2026/meu-port/main/benedito-profile.webp"
+    />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1145" />
+    <meta property="og:image:height" content="1374" />
+    <meta property="og:image:alt" content="Retrato de Benedito" />
     <title>Benedito — Desenvolvedor Web</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,40 +40,95 @@
         ><span class="brand-mark">B.</span
         ><span>BENEDITO<span class="muted">/DEV</span></span></a
       >
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <button
+        class="menu-toggle"
+        aria-label="Abrir menu"
+        data-i18n-aria-label="menu.open"
+        aria-expanded="false"
+      >
         ☰
       </button>
-      <nav id="nav">
-        <a href="#sobre">Sobre</a><a href="#competencias">Competências</a
-        ><a href="#projetos">Projetos</a
-        ><a class="nav-contact" href="#contacto">Contacto ↗</a>
+      <nav id="nav" aria-label="Navegação principal" data-i18n-aria-label="nav.label">
+        <a href="#sobre" data-i18n="nav.about">Sobre</a
+        ><a href="#competencias" data-i18n="nav.skills">Competências</a
+        ><a href="#projetos" data-i18n="nav.projects">Projetos</a
+        ><a class="nav-contact" href="#contacto" data-i18n="nav.contact">Contacto ↗</a>
       </nav>
+      <div
+        class="language-switcher"
+        role="group"
+        aria-label="Idioma"
+        data-i18n-aria-label="language.label"
+      >
+        <button
+          class="language-option"
+          type="button"
+          data-language="pt"
+          aria-label="Português"
+          title="Português"
+          aria-pressed="true"
+        >
+          PT
+        </button>
+        <button
+          class="language-option"
+          type="button"
+          data-language="en"
+          aria-label="English"
+          title="English"
+          aria-pressed="false"
+        >
+          EN
+        </button>
+        <button
+          class="language-option"
+          type="button"
+          data-language="fr"
+          aria-label="Français"
+          title="Français"
+          aria-pressed="false"
+        >
+          FR
+        </button>
+      </div>
     </header>
 
     <main>
       <section class="hero section" id="inicio">
         <div class="hero-copy">
           <div class="eyebrow">
-            <span class="status-dot"></span> DISPONÍVEL PARA OPORTUNIDADES
+            <span class="status-dot"></span
+            ><span data-i18n="hero.availability">DISPONÍVEL PARA OPORTUNIDADES</span>
           </div>
           <h1>
-            Transformo ideias<br />em
-            <span class="gradient-text">experiências digitais.</span>
+            <span data-i18n="hero.titleLine1">Transformo ideias</span><br />
+            <span class="gradient-text" data-i18n="hero.titleLine2"
+              >experiências digitais.</span
+            >
           </h1>
-          <p class="hero-description">
-            Sou Benedito, Desenvolvedor Web Júnior de Angola. Construo websites
-            e aplicações com foco em experiências simples, funcionais e úteis
-            para negócios reais.
+          <p class="hero-description" data-i18n="hero.description">
+            Sou Benedito, desenvolvedor web júnior em Luanda, Angola. Crio
+            websites e aplicações web responsivas, com interfaces claras e
+            funcionalidades pensadas para necessidades concretas.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#projetos"
-              >Explorar projetos <span>↘</span></a
+              ><span data-i18n="hero.projectsLink">Explorar projetos</span>
+              <span aria-hidden="true">↘</span></a
             >
-            <a class="button secondary" href="#contacto">Entrar em contacto</a>
+            <a
+              class="button secondary"
+              href="#contacto"
+              data-i18n="hero.contactLink"
+              >Entrar em contacto</a
+            >
+            <a class="button secondary" href="#curriculo" data-i18n="hero.cvLink"
+              >Ver CV ↗</a
+            >
           </div>
           <div class="hero-meta">
             <span>📍 Luanda, Angola</span
-            ><span>WEB DEVELOPMENT · FRONT-END</span>
+            ><span data-i18n="hero.field">DESENVOLVIMENTO WEB · FRONT-END</span>
           </div>
         </div>
         <div class="hero-visual">
@@ -65,11 +136,14 @@
             <img
               src="benedito-profile.webp"
               alt="Fotografia de Benedito"
+              data-i18n-alt="profile.alt"
               class="profile-photo"
             />
             <div class="profile-photo-caption">
               <span class="status-dot"></span
-              ><span>BENEDITO · WEB DEVELOPER</span>
+              ><span data-i18n="profile.caption"
+                >BENEDITO · DESENVOLVEDOR WEB</span
+              >
             </div>
           </div>
           <div class="code-window">
@@ -89,7 +163,9 @@
               </div>
               <div>
                 <span class="line-no">03</span>&nbsp; role:
-                <span class="green">'Web Developer'</span>,
+                <span class="green" data-i18n="code.role"
+                  >'Desenvolvedor Web'</span
+                >,
               </div>
               <div>
                 <span class="line-no">04</span>&nbsp; location:
@@ -113,7 +189,9 @@
               </div>
               <div>
                 <span class="line-no">08</span>&nbsp; mindset:
-                <span class="green">'Always learning'</span>
+                <span class="green" data-i18n="code.mindset"
+                  >'Sempre a aprender'</span
+                >
               </div>
               <div><span class="line-no">09</span>};</div>
               <div class="code-cursor">
@@ -121,202 +199,663 @@
               </div>
             </div>
             <div class="window-footer">
-              <span>● BUILDING WITH PURPOSE</span
+              <span data-i18n="code.footer">● A CONSTRUIR COM PROPÓSITO</span
               ><span>UTF-8&nbsp; | &nbsp;JS</span>
             </div>
           </div>
-          <div class="floating-tag tag-top">✳ Clean code</div>
-          <div class="floating-tag tag-bottom">↗ Real-world projects</div>
+          <div class="floating-tag tag-top" data-i18n="hero.tag.clean">
+            ✳ Código limpo
+          </div>
+          <div class="floating-tag tag-bottom" data-i18n="hero.tag.projects">
+            ↗ Projetos práticos
+          </div>
         </div>
       </section>
 
       <section class="section about" id="sobre">
-        <div class="section-label">01 / SOBRE MIM</div>
+        <div class="section-label" data-i18n="about.label">01 / SOBRE MIM</div>
         <div class="about-grid">
           <h2>
-            Curioso por natureza.<br /><span class="muted"
+            <span data-i18n="about.titleLine1">Curioso por natureza.</span
+            ><br /><span class="muted" data-i18n="about.titleLine2"
               >Criador por escolha.</span
             >
           </h2>
           <div>
-            <p>
-              Gosto de pegar numa ideia e transformá-la num produto digital que
-              resolve um problema concreto. Tenho desenvolvido projetos que me
-              permitem aprender na prática — desde interfaces web até integração
-              com bases de dados e funcionalidades administrativas.
+            <p data-i18n="about.paragraph1">
+              Tenho interesse em transformar ideias e necessidades em
+              experiências digitais simples e funcionais. Os projetos deste
+              portefólio incluem interfaces web, catálogos, integrações com
+              bases de dados e funcionalidades de gestão.
             </p>
-            <p>
-              Estou em constante evolução, a aprofundar os meus conhecimentos de
-              desenvolvimento web, boas práticas e ferramentas modernas.
+            <p data-i18n="about.paragraph2">
+              Aprendo sobretudo através da prática: construo e revejo projetos
+              enquanto aprofundo boas práticas, responsividade e ferramentas de
+              desenvolvimento.
             </p>
             <div class="mini-facts">
-              <span><b>01</b> Aprendizagem contínua</span
-              ><span><b>02</b> Foco em soluções práticas</span
-              ><span><b>03</b> Atenção à experiência do utilizador</span>
+              <span><b>01</b> <span data-i18n="about.fact1">Aprendizagem contínua</span></span
+              ><span><b>02</b> <span data-i18n="about.fact2">Foco em soluções práticas</span></span
+              ><span><b>03</b> <span data-i18n="about.fact3">Atenção à experiência do utilizador</span></span>
             </div>
           </div>
         </div>
       </section>
 
       <section class="section skills" id="competencias">
-        <div class="section-label">02 / COMPETÊNCIAS</div>
+        <div class="section-label" data-i18n="skills.label">02 / COMPETÊNCIAS</div>
         <div class="section-heading">
           <h2>
-            Ferramentas que uso<br /><span class="muted">para construir.</span>
+            <span data-i18n="skills.titleLine1">Ferramentas que uso</span
+            ><br /><span class="muted" data-i18n="skills.titleLine2"
+              >para construir.</span
+            >
           </h2>
-          <p>
-            Competências aplicadas nos meus projetos e em desenvolvimento
-            contínuo.
+          <p data-i18n="skills.description">
+            Conhecimentos que aplico nos meus projetos e continuo a aprofundar.
           </p>
         </div>
         <div class="skill-grid">
           <article class="skill-card">
             <span class="skill-icon">⌘</span>
-            <h3>Front-end</h3>
-            <p>HTML5 · CSS3 · JavaScript · Design responsivo</p>
+            <h3 data-i18n="skills.frontendTitle">Front-end</h3>
+            <p data-i18n="skills.frontendDescription">
+              HTML5 · CSS3 · JavaScript · Design responsivo
+            </p>
           </article>
           <article class="skill-card">
             <span class="skill-icon">⚛</span>
-            <h3>Frameworks</h3>
-            <p>React · Next.js <small>(em aprendizagem)</small></p>
+            <h3 data-i18n="skills.frameworksTitle">Frameworks</h3>
+            <p>
+              React · Next.js
+              <small data-i18n="skills.learning">(em aprendizagem)</small>
+            </p>
           </article>
           <article class="skill-card">
             <span class="skill-icon">◈</span>
-            <h3>Backend & Dados</h3>
-            <p>Supabase · Autenticação · Base de dados</p>
+            <h3 data-i18n="skills.backendTitle">Back-end e dados</h3>
+            <p data-i18n="skills.backendDescription">
+              Supabase · Autenticação · Base de dados
+            </p>
           </article>
           <article class="skill-card">
             <span class="skill-icon">⌁</span>
-            <h3>Ferramentas</h3>
-            <p>Git · GitHub · VS Code · WordPress</p>
+            <h3 data-i18n="skills.toolsTitle">Ferramentas</h3>
+            <p data-i18n="skills.toolsDescription">
+              Git · GitHub · VS Code · WordPress
+            </p>
           </article>
         </div>
       </section>
 
       <section class="section projects" id="projetos">
-        <div class="section-label">03 / PROJETOS SELECIONADOS</div>
+        <div class="section-label" data-i18n="projects.label">
+          03 / PROJETOS SELECIONADOS
+        </div>
         <div class="section-heading">
-          <h2>Trabalho em<br /><span class="muted">construção.</span></h2>
-          <p>
-            Alguns projetos onde transformei aprendizagem em experiência
-            prática.
+          <h2>
+            <span data-i18n="projects.titleLine1">Projetos</span><br /><span
+              class="muted"
+              data-i18n="projects.titleLine2"
+              >em destaque.</span
+            >
+          </h2>
+          <p data-i18n="projects.description">
+            Projetos publicados, demonstrações e trabalho em desenvolvimento
+            para diferentes necessidades de negócio.
           </p>
         </div>
         <div class="project-list">
           <article class="project-card featured">
             <div class="project-top">
-              <span class="project-number">01 — E-COMMERCE</span
-              ><span class="project-status">● ONLINE</span>
+              <span class="project-number" data-i18n="project.solune.type"
+                >01 — COMÉRCIO ONLINE</span
+              ><span class="project-status" data-i18n="project.solune.status"
+                >● NO AR</span
+              >
             </div>
             <div class="project-art solune-art">
               <div class="perfume-bottle"><span>S</span></div>
-              <span class="art-caption">SOLUNE / PERFUMES</span>
+              <span class="art-caption" data-i18n="project.solune.caption"
+                >SOLUNE / PERFUMES</span
+              >
             </div>
             <div class="project-info">
               <div>
                 <h3>Solune</h3>
-                <p>
+                <p data-i18n="project.solune.description">
                   Loja online de perfumes em Angola. Plataforma de comércio
                   eletrónico com catálogo de produtos e área administrativa para
                   apoiar a gestão da loja.
                 </p>
+                <p class="project-role">
+                  <strong data-i18n="project.roleLabel">Papel:</strong>
+                  <span data-i18n="project.solune.role"
+                    >Desenvolvimento web e integração de dados.</span
+                  >
+                </p>
                 <div class="tags">
-                  <span>JavaScript</span><span>Supabase</span
-                  ><span>E-commerce</span>
+                  <span>JavaScript</span><span>Supabase</span>
                 </div>
               </div>
               <a
                 class="project-link"
                 href="https://soluneao.com"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
+                data-i18n="project.viewSite"
                 >Ver projeto ↗</a
               >
             </div>
           </article>
           <article class="project-card">
             <div class="project-top">
-              <span class="project-number">02 — WEB PLATFORM</span
-              ><span class="project-status in-progress"
+              <span class="project-number" data-i18n="project.luvafrio.type"
+                >02 — PLATAFORMA WEB</span
+              ><span
+                class="project-status in-progress"
+                data-i18n="project.luvafrio.status"
                 >● EM DESENVOLVIMENTO</span
               >
             </div>
             <div class="project-art luvafrio-art">
               <div class="snowflake">✳</div>
-              <span class="art-caption">LUVAFRIO / CLIMATIZAÇÃO</span>
+              <span class="art-caption" data-i18n="project.luvafrio.caption"
+                >LUVAFRIO / CLIMATIZAÇÃO</span
+              >
             </div>
             <div class="project-info">
               <div>
                 <h3>LUVAFRIO</h3>
-                <p>
-                  Plataforma digital para serviços de refrigeração e
-                  climatização, com foco na apresentação de serviços e gestão
-                  operacional.
+                <p data-i18n="project.luvafrio.description">
+                  Plataforma em desenvolvimento para apresentar os serviços de
+                  refrigeração e climatização da LUVAFRIO.
+                </p>
+                <p class="project-role">
+                  <strong data-i18n="project.roleLabel">Papel:</strong>
+                  <span data-i18n="project.luvafrio.role"
+                    >Desenvolvimento web em curso.</span
+                  >
                 </p>
                 <div class="tags">
                   <span>HTML</span><span>CSS</span><span>JavaScript</span
                   ><span>Supabase</span>
                 </div>
               </div>
-              <span class="project-link disabled">Em desenvolvimento</span>
+              <span
+                class="project-link disabled"
+                data-i18n="project.luvafrio.disabled"
+                >Em desenvolvimento</span
+              >
             </div>
           </article>
           <article class="project-card">
             <div class="project-top">
-              <span class="project-number">03 — TECNOLOGIA</span
-              ><span class="project-status in-progress">● EM EVOLUÇÃO</span>
+              <span class="project-number" data-i18n="project.sharptech.type"
+                >03 — TECNOLOGIA</span
+              ><span class="project-status" data-i18n="project.sharptech.status"
+                >● PUBLICADO</span
+              >
             </div>
             <div class="project-art sharp-art">
               <div class="sharp-symbol">S<span>/</span></div>
-              <span class="art-caption">SHARPTECH / DIGITAL SOLUTIONS</span>
+              <span class="art-caption" data-i18n="project.sharptech.caption"
+                >SHARPTECH / DIGITAL SOLUTIONS</span
+              >
             </div>
             <div class="project-info">
               <div>
                 <h3>SharpTech</h3>
-                <p>
-                  Iniciativa focada no desenvolvimento de websites e aplicações
-                  para ajudar empresas a fortalecer a sua presença digital.
+                <p data-i18n="project.sharptech.description">
+                  Site institucional publicado no GitHub Pages para apresentar
+                  os serviços de desenvolvimento web e soluções digitais da
+                  SharpTech.
                 </p>
-                <a
-                  class="project-link"
-                  href="https://sharptech2026.github.io/SharpTech/"
-                  target="_blank"
-                  rel="noopener"
-                  >Ver projeto ↗</a
-                >
+                <p class="project-role">
+                  <strong data-i18n="project.roleLabel">Papel:</strong>
+                  <span data-i18n="project.sharptech.role"
+                    >Desenvolvimento do site institucional.</span
+                  >
+                </p>
                 <div class="tags">
-                  <span>Web Development</span><span>Product Thinking</span>
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    class="project-link"
+                    href="https://sharptech2026.github.io/SharpTech/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="project.viewDemo"
+                    >Ver demonstração ↗</a
+                  >
+                  <a
+                    class="project-link"
+                    href="https://github.com/sharptech2026/SharpTech"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="project.viewCode"
+                    >Ver código ↗</a
+                  >
                 </div>
               </div>
-              <span class="project-link disabled">Projeto em evolução</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-number" data-i18n="project.pizza.type"
+                >04 — PIZZARIA</span
+              ><span class="project-status" data-i18n="project.pizza.status"
+                >● NO AR</span
+              >
+            </div>
+            <div class="project-art slice-art">
+              <div class="slice-symbol">SLICE<span>PIZZA</span></div>
+              <span class="art-caption" data-i18n="project.pizza.caption"
+                >PIZZARIA / LUANDA</span
+              >
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Slice Pizza</h3>
+                <p data-i18n="project.pizza.description">
+                  Experiência de encomenda com menu por categorias,
+                  personalização de pizzas, carrinho e pedidos pelo WhatsApp.
+                </p>
+                <p class="project-role">
+                  <strong data-i18n="project.roleLabel">Papel:</strong>
+                  <span data-i18n="project.pizza.role"
+                    >Desenvolvimento do menu e do fluxo de encomenda.</span
+                  >
+                </p>
+                <div class="tags">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    class="project-link"
+                    href="https://pizzaria-lime-omega.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="project.viewDemo"
+                    >Ver demonstração ↗</a
+                  >
+                  <a
+                    class="project-link"
+                    href="https://github.com/sharptech2026/pizzaria"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="project.viewCode"
+                    >Ver código ↗</a
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-number" data-i18n="project.bumba.type"
+                >05 — OURIVESARIA</span
+              ><span
+                class="project-status demonstration"
+                data-i18n="project.demoStatus"
+                >● DEMONSTRAÇÃO</span
+              >
+            </div>
+            <div class="project-art bumba-art">
+              <div class="bumba-symbol">B<span>W</span></div>
+              <span class="art-caption" data-i18n="project.bumba.caption"
+                >BUMBA BWEH / LUANDA</span
+              >
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>Bumba Bweh</h3>
+                <p data-i18n="project.bumba.description">
+                  Site demonstrativo de ourivesaria com catálogo de joias
+                  filtrável, avaliação de peças e contacto pelo WhatsApp.
+                </p>
+                <p class="project-role">
+                  <strong data-i18n="project.roleLabel">Papel:</strong>
+                  <span data-i18n="project.bumba.role"
+                    >Desenvolvimento do catálogo e do formulário de avaliação.</span
+                  >
+                </p>
+                <div class="tags">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    class="project-link"
+                    href="https://bumba-bweh.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="project.viewDemo"
+                    >Ver demonstração ↗</a
+                  >
+                  <a
+                    class="project-link"
+                    href="https://github.com/sharptech2026/Bumba-bweh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="project.viewCode"
+                    >Ver código ↗</a
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-number" data-i18n="project.sovip.type"
+                >06 — VIAGENS</span
+              ><span
+                class="project-status demonstration"
+                data-i18n="project.demoStatus"
+                >● DEMONSTRAÇÃO</span
+              >
+            </div>
+            <div class="project-art sovip-art">
+              <div class="sovip-symbol">So<span>VIP</span></div>
+              <span class="art-caption" data-i18n="project.sovip.caption"
+                >SOVIP TRAVEL / ANGOLA</span
+              >
+            </div>
+            <div class="project-info">
+              <div>
+                <h3>SoVIP Travel</h3>
+                <p data-i18n="project.sovip.description">
+                  Site demonstrativo de viagens com pesquisa de pacotes,
+                  destinos em destaque e reservas iniciadas pelo WhatsApp.
+                </p>
+                <p class="project-role">
+                  <strong data-i18n="project.roleLabel">Papel:</strong>
+                  <span data-i18n="project.sovip.role"
+                    >Desenvolvimento da pesquisa de pacotes e do fluxo de reserva.</span
+                  >
+                </p>
+                <div class="tags">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+              </div>
+              <a
+                class="project-link"
+                href="https://sovip.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="project.viewDemo"
+                >Ver demonstração ↗</a
+              >
             </div>
           </article>
         </div>
       </section>
 
+      <section class="section cv-section" id="curriculo">
+        <div class="section-label" data-i18n="cv.label">04 / CURRÍCULO</div>
+        <div class="cv-sheet">
+          <header class="cv-header">
+            <div>
+              <div class="cv-kicker" data-i18n="cv.profileLabel">
+                PERFIL PROFISSIONAL
+              </div>
+              <h2 data-i18n="cv.name">Benedito Simão de Jesus</h2>
+              <p class="cv-role" data-i18n="cv.role">Desenvolvedor Web Júnior</p>
+              <p class="cv-location" data-i18n="cv.location">Luanda, Angola</p>
+            </div>
+            <div class="cv-links">
+              <a href="mailto:beneditozaza8@gmail.com"
+                >beneditozaza8@gmail.com</a
+              >
+              <a href="tel:+244944894129">+244 944 894 129</a>
+              <a
+                href="https://www.linkedin.com/in/benedito-de-jesus-7713a039a/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn ↗</a
+              >
+              <a
+                href="https://github.com/sharptech2026"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </header>
+          <div class="cv-grid">
+            <div class="cv-column">
+              <section class="cv-block">
+                <h3 data-i18n="cv.summaryLabel">Resumo profissional</h3>
+                <p data-i18n="cv.summary">
+                  Desenvolvedor web júnior com cerca de dois anos de experiência
+                  freelance independente, criando websites para clientes e
+                  produtos digitais práticos. Experiência em desenvolvimento
+                  front-end, funcionalidades com Supabase e projetos de backend
+                  em Python e IoT.
+                </p>
+              </section>
+              <section class="cv-block">
+                <h3 data-i18n="cv.skillsLabel">Competências técnicas</h3>
+                <ul class="cv-skill-list">
+                  <li>
+                    <strong data-i18n="cv.skillFrontendLabel">Front-end</strong>
+                    <span data-i18n="cv.skillFrontend"
+                      >HTML5, CSS3, JavaScript, design responsivo</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-i18n="cv.skillBackendLabel">Backend e APIs</strong>
+                    <span data-i18n="cv.skillBackend"
+                      >Python 3.11, FastAPI, APIs REST, C</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-i18n="cv.skillDataLabel"
+                      >Bases de dados e mensagens</strong
+                    >
+                    <span data-i18n="cv.skillData"
+                      >PostgreSQL, TimescaleDB, Redis, Supabase, MQTT</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-i18n="cv.skillToolsLabel"
+                      >Ferramentas e plataformas</strong
+                    >
+                    <span data-i18n="cv.skillTools"
+                      >Git, GitHub, Docker, Linux, Windows, Termux</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-i18n="cv.skillSystemsLabel"
+                      >Sistemas e conectividade</strong
+                    >
+                    <span data-i18n="cv.skillSystems"
+                      >TLS/mTLS, Zigbee, LoRaWAN, Zephyr</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-i18n="cv.skillLearningLabel"
+                      >Em desenvolvimento</strong
+                    >
+                    <span data-i18n="cv.skillLearning"
+                      >React e desenvolvimento full-stack moderno</span
+                    >
+                  </li>
+                </ul>
+              </section>
+              <section class="cv-block">
+                <h3 data-i18n="cv.educationLabel">Formação</h3>
+                <p data-i18n="cv.education">
+                  Curso de Software e Desenvolvimento Web — MTTPS, 2022
+                </p>
+              </section>
+              <section class="cv-block">
+                <h3 data-i18n="cv.languagesLabel">Idiomas</h3>
+                <p data-i18n="cv.languages">
+                  Português — nativo · Inglês — B1
+                </p>
+              </section>
+            </div>
+            <div class="cv-column">
+              <section class="cv-block">
+                <h3 data-i18n="cv.experienceLabel">Experiência profissional</h3>
+                <h4 data-i18n="cv.experienceTitle">
+                  Desenvolvedor Web Freelance · Independente · cerca de 2 anos
+                </h4>
+                <ul class="cv-experience-list">
+                  <li data-i18n="cv.experience1">
+                    Criação e entrega independente de websites, em contacto
+                    direto com clientes.
+                  </li>
+                  <li data-i18n="cv.experience2">
+                    Utilização de plataformas freelance, incluindo Freelancer e
+                    Clickworker, para encontrar e entregar trabalho remoto.
+                  </li>
+                  <li data-i18n="cv.experience3">
+                    Gestão da implementação dos projetos e da entrega ao cliente.
+                  </li>
+                </ul>
+              </section>
+              <section class="cv-block cv-projects">
+                <h3 data-i18n="cv.projectsLabel">Projetos selecionados</h3>
+                <article>
+                  <h4>SOLUNE</h4>
+                  <p data-i18n="cv.projectSolune">
+                    Loja de perfumes angolana. Desenvolvimento da experiência
+                    de comércio eletrónico e integração do Supabase para
+                    autenticação e dados, incluindo funções de cliente e
+                    administrador.
+                  </p>
+                  <small>JavaScript · Supabase</small>
+                </article>
+                <article>
+                  <h4>LUVAFRIO</h4>
+                  <p data-i18n="cv.projectLuvafrio">
+                    Plataforma digital para uma empresa de refrigeração e
+                    climatização, com website público e funcionalidades
+                    administrativas para operações do negócio.
+                  </p>
+                  <small>HTML · CSS · JavaScript · React · TypeScript · Capacitor · Supabase</small>
+                </article>
+                <article>
+                  <h4>SIP — Smart Public Lighting System</h4>
+                  <p data-i18n="cv.projectSip">
+                    Conceito de plataforma para controlo de iluminação pública
+                    numa rede mesh, com funcionamento local de contingência,
+                    mensagens MQTT protegidas e uma API REST em Python.
+                  </p>
+                  <small>Python · FastAPI · MQTT · Docker · PostgreSQL · TimescaleDB · Redis · C · Zephyr · Zigbee</small>
+                </article>
+                <article>
+                  <h4>uln_enum</h4>
+                  <p data-i18n="cv.projectUln">
+                    Ferramenta multiplataforma para avaliações de
+                    vulnerabilidades autorizadas, exigindo autorização
+                    explícita.
+                  </p>
+                  <small>Kali Linux · Termux · Windows</small>
+                </article>
+              </section>
+            </div>
+          </div>
+          <div class="cv-actions">
+            <p data-i18n="cv.printHint">
+              Podes imprimir esta página ou guardá-la como PDF.
+            </p>
+            <div class="cv-action-buttons">
+              <button
+                class="button primary cv-print-button"
+                type="button"
+                data-i18n="cv.print"
+              >
+                Imprimir / Guardar PDF
+              </button>
+              <a
+                class="button secondary"
+                href="Benedito-Simao-de-Jesus-CV.docx"
+                download
+                data-i18n="cv.download"
+                >Descarregar CV original (.docx)</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="contact section" id="contacto">
-        <div class="section-label">04 / CONTACTO</div>
+        <div class="section-label" data-i18n="contact.label">
+          05 / CONTACTO
+        </div>
         <div class="contact-box">
           <div>
-            <span class="eyebrow">VAMOS CONVERSAR</span>
-            <h2>Uma boa ideia começa<br />com uma conversa.</h2>
-            <p>
-              Estou aberto a oportunidades, colaborações e novos desafios em
-              desenvolvimento web.
+            <span class="eyebrow" data-i18n="contact.eyebrow"
+              >VAMOS CONVERSAR</span
+            >
+            <h2>
+              <span data-i18n="contact.titleLine1">Uma boa ideia começa</span
+              ><br /><span data-i18n="contact.titleLine2"
+                >com uma conversa.</span
+              >
+            </h2>
+            <p data-i18n="contact.description">
+              Estou disponível para oportunidades em desenvolvimento web,
+              colaborações e projetos que precisem de uma presença digital
+              clara e funcional.
             </p>
           </div>
           <div class="contact-actions">
-            <a class="button primary" href="mailto:beneditozaza8@gmail.com"
-              >Enviar email ↗</a
-            ><a
-              class="button secondary"
-              href="https://github.com/sharptech2026"
-              target="_blank"
-              rel="noopener"
-              >GitHub ↗</a
-            ><span class="edit-note"
-              >Personaliza os links de contacto antes de publicar.</span
+            <div
+              class="social-links"
+              role="group"
+              aria-label="Contactos"
+              data-i18n-aria-label="contact.group"
             >
+              <a
+                class="social-icon-button"
+                href="mailto:beneditozaza8@gmail.com"
+                aria-label="Enviar email"
+                title="Enviar email"
+                data-i18n-aria-label="contact.email"
+                data-i18n-title="contact.email"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M3.75 5.5h16.5A1.75 1.75 0 0 1 22 7.25v9.5a1.75 1.75 0 0 1-1.75 1.75H3.75A1.75 1.75 0 0 1 2 16.75v-9.5A1.75 1.75 0 0 1 3.75 5.5Zm.1 2 8.15 6.1 8.15-6.1H3.85Zm16.15 9V9.5l-7.5 5.6a.84.84 0 0 1-1 0L4 9.5v7h16Z"
+                  />
+                </svg>
+              </a>
+              <a
+                class="social-icon-button"
+                href="https://www.linkedin.com/in/benedito-de-jesus-7713a039a/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10H5.67v8h2.67v-8ZM7 5.96a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM18.34 13.42c0-2.41-1.29-3.54-3.01-3.54a2.6 2.6 0 0 0-2.35 1.29V10h-2.67v8h2.67v-4.34c0-1.14.22-2.24 1.63-2.24 1.39 0 1.4 1.3 1.4 2.31V18h2.67l-.34-4.58Z"
+                  />
+                </svg>
+              </a>
+              <a
+                class="social-icon-button"
+                href="https://github.com/sharptech2026"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.75 2.47 3.16 1.87.1-.73.4-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.16-2.99-.12-.28-.5-1.42.11-2.95 0 0 .95-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.43 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.16 1.77 1.16 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
+                  />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -325,8 +864,10 @@
       <a class="brand" href="#inicio"
         ><span class="brand-mark">B.</span
         ><span>BENEDITO<span class="muted">/DEV</span></span></a
-      ><span>© <span id="year"></span> Benedito. Feito com intenção.</span
-      ><a href="#inicio">Voltar ao topo ↑</a>
+      ><span
+        >© <span id="year"></span> Benedito.
+        <span data-i18n="footer.message">Feito com intenção.</span></span
+      ><a href="#inicio" data-i18n="footer.backToTop">Voltar ao topo ↑</a>
     </footer>
     <script src="script.js"></script>
   </body>
