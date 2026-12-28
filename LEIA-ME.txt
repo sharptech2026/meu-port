@@ -1,0 +1,20 @@
+BENEDITO — PORTFÓLIO INTERATIVO
+
+COMO EXECUTAR NO WINDOWS
+1. Extraia esta pasta para um local à sua escolha.
+2. Abra INICIAR_PORTFOLIO.bat.
+3. O servidor local será iniciado em http://localhost:8000.
+4. Para terminar, feche a janela do terminal ou pressione CTRL+C.
+
+DOWNLOAD DO CURRÍCULO
+Os botões “Baixar CV em PDF” descarregam diretamente o ficheiro:
+assets/CV_Benedito_de_Jesus.pdf
+
+ALTERAÇÕES DESTA VERSÃO
+- Corrigido o download do CV: agora existe um PDF real e os botões usam o download nativo do navegador.
+- Removida a identificação profissional “Front-end”. A designação usada é “Desenvolvedor Web” / “Web Developer”.
+- Mantidas as tecnologias e competências (HTML, CSS, JavaScript, etc.).
+- Atualizadas as traduções em português, inglês e francês.
+
+NOTA
+É necessária ligação à internet para carregar algumas fontes, bibliotecas e recursos externos.

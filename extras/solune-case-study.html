@@ -1,0 +1,896 @@
+<!DOCTYPE html><html lang="pt" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estudo de caso detalhado do projeto Solune — Portefólio de Benedito Simão de Jesus.">
+  <title>Solune — Estudo de Caso | Benedito</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0D',
+        'background': '#0A0A0D',
+        'on-surface': '#F5F2EB',
+        'on-background': '#F5F2EB',
+        'on-surface-variant': '#ACA69C',
+        'surface-container-lowest': '#060608',
+        'surface-container-low': '#101015',
+        'surface-container': '#16161D',
+        'surface-container-high': '#1D1D26',
+        'surface-container-highest': '#262632',
+        'primary': '#FF5A1F',
+        'on-primary': '#140903',
+        'primary-container': '#C2410C',
+        'on-primary-container': '#FFEDD5',
+        'secondary': '#22D3EE',
+        'on-secondary': '#042F38',
+        'secondary-container': '#0E7490',
+        'on-secondary-container': '#CFFAFE',
+        'tertiary': '#E879F9',
+        'on-tertiary': '#2E0238',
+        'outline': '#383847',
+        'outline-variant': '#24242F',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '74px', letterSpacing: '-2px', fontWeight: '800' }],
+        'display-lg-mobile': ['38px', { lineHeight: '42px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md': ['52px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-md-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-hover': '280ms',
+        'surface-enter': '550ms',
+        'card-flip': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+        'card-flip': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'card-flip': 'cubic-bezier(0.34, 1.25, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .ambient-orb-orange {
+      background: radial-gradient(circle, rgba(255, 90, 31, 0.08) 0%, rgba(255, 90, 31, 0.02) 45%, transparent 72%);
+    }
+    .ambient-orb-magenta {
+      background: radial-gradient(circle, rgba(217, 70, 239, 0.07) 0%, rgba(164, 13, 90, 0.03) 48%, transparent 72%);
+    }
+    .ambient-orb-cyan {
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.05) 0%, rgba(34, 211, 238, 0) 70%);
+    }
+    .hero-grid-bg {
+      background-image: radial-gradient(rgba(245, 242, 235, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 25%, transparent 100%);
+    }
+    .noise-overlay {
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Dynamic multicolored atmospheric background lighting -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="ambient-orb-orange absolute -top-44 -left-32 w-[680px] h-[680px] rounded-full"></div>
+    <div class="ambient-orb-magenta absolute top-1/4 -right-44 w-[720px] h-[720px] rounded-full"></div>
+    <div class="ambient-orb-cyan absolute bottom-0 left-1/3 w-[520px] h-[520px] rounded-full"></div>
+    <div class="hero-grid-bg absolute inset-0"></div>
+    <div class="noise-overlay absolute inset-0"></div>
+  </div>
+
+  <!-- Contextual Detail Header -->
+  <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <a href="../benedito-portfolio/BeneditoPortfolio.html#projetos" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span id="ui-back-label" data-design-text-token="label-md" class="font-label text-label-md">Projetos</span>
+        </a>
+
+        <a href="../benedito-portfolio/BeneditoPortfolio.html#inicio" class="hidden sm:inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary text-on-primary font-headline text-title-md font-bold transition-transform duration-state-change group-hover:rotate-6">B.</span>
+          <span class="font-label text-label-lg text-on-surface tracking-wider" data-design-text-token="label-lg">BENEDITO<span class="text-on-surface-variant">/DEV</span></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div role="group" aria-label="Idioma" class="inline-flex items-center p-1 rounded-full bg-surface-container border border-outline-variant">
+          <button type="button" data-language="pt" aria-pressed="true" class="language-option px-2.5 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change bg-primary text-on-primary">PT</button>
+          <button type="button" data-language="en" aria-pressed="false" class="language-option px-2.5 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change text-on-surface-variant hover:text-on-surface">EN</button>
+          <button type="button" data-language="fr" aria-pressed="false" class="language-option px-2.5 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change text-on-surface-variant hover:text-on-surface">FR</button>
+        </div>
+
+        <a id="header-live-cta" href="https://soluneao.com" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span id="header-live-label" data-design-text-token="label-md">Visitar site</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Detail Content -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl md:py-14 flex flex-col gap-gutter-xl">
+
+    <!-- Entity Header + Key Actions -->
+    <section class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span id="detail-type" data-design-text-token="label-md" class="font-label text-label-md text-secondary">01 — COMÉRCIO ONLINE</span>
+        <span id="detail-status" data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-success/15 text-success font-label text-label-sm">● NO AR</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <h1 id="detail-title" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance">
+            Solune
+          </h1>
+          <p id="detail-overview" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Loja online de perfumes em Angola. Plataforma de comércio eletrónico com catálogo de produtos, gestão de encomendas e área administrativa para apoiar a operação da loja.
+          </p>
+        </div>
+
+        <!-- Key Actions Bar -->
+        <div class="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-gutter-sm">
+          <a id="action-live-btn" href="https://soluneao.com" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span id="action-live-label" data-design-text-token="label-lg">Visitar loja online</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+          </a>
+
+          <a id="action-code-btn" href="https://github.com/sharptech2026" target="_blank" rel="noopener noreferrer" hidden data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-secondary hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+            <span id="action-code-label" data-design-text-token="label-lg">Ver código</span>
+          </a>
+
+          <a href="../benedito-portfolio/BeneditoPortfolio.html#contacto" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span id="action-inquiry-label" data-design-text-token="label-lg">Pedir orçamento</span>
+          </a>
+
+          <button id="action-share-btn" type="button" aria-label="Copiar ligação do projeto" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface border border-outline-variant transition-colors duration-state-change hover:border-secondary hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline copy confirmation feedback -->
+      <p id="share-feedback" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-success">
+        Ligação copiada para a área de transferência.
+      </p>
+    </section>
+
+    <!-- Key Attributes Strip -->
+    <section aria-label="Atributos do projeto" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      <div class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+        <span id="attr-role-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">PAPEL</span>
+        <span id="attr-role-val" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Desenvolvimento web &amp; dados</span>
+      </div>
+
+      <div class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+        <span id="attr-stack-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">TECNOLOGIAS</span>
+        <span id="attr-stack-val" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">JavaScript · Supabase</span>
+      </div>
+
+      <div class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+        <span id="attr-domain-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">DOMÍNIO</span>
+        <span id="attr-domain-val" data-design-text-token="title-md" class="font-title text-title-md text-secondary">soluneao.com</span>
+      </div>
+
+      <div class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+        <span id="attr-location-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">LOCALIZAÇÃO</span>
+        <span id="attr-location-val" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Luanda, Angola</span>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Slide Visual Gallery Stage -->
+    <section class="rounded-xl bg-surface-container border border-outline-variant overflow-hidden">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-error" aria-hidden="true"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-warning" aria-hidden="true"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+          <span id="gallery-kicker" data-design-text-token="label-md" class="ml-2 font-label text-label-md text-on-surface-variant">01 / STOREFRONT</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span id="gallery-counter" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">1 / 3</span>
+          <button id="gallery-prev" type="button" aria-label="Slide anterior" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="gallery-next" type="button" aria-label="Próximo slide" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Showcase Stage -->
+      <div class="p-gutter-lg md:p-10 bg-surface-container-lowest flex flex-col items-center justify-center min-h-[280px] md:min-h-[340px] gap-gutter-md text-center">
+        <div id="gallery-badge" class="w-24 h-24 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-center">
+          <span id="gallery-symbol" data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-primary">S</span>
+        </div>
+        <h2 id="gallery-title" data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">
+          SOLUNE / PERFUMES
+        </h2>
+        <p id="gallery-caption" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+          Vitrine editorial com catálogo filtrável, carregamento rápido e navegação direta por fragrâncias.
+        </p>
+      </div>
+
+      <!-- 3-Slide Thumbnails -->
+      <div id="gallery-thumbnails" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm p-gutter-md bg-surface-container-low border-t border-outline-variant">
+        <!-- Populated by script -->
+      </div>
+    </section>
+
+    <!-- Case Study Narrative & Deliverables -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Challenge & Architecture -->
+      <article class="lg:col-span-7 p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span id="narrative-kicker" data-design-text-token="label-md" class="font-label text-label-md text-primary">DESAFIO &amp; ARQUITETURA</span>
+          <h2 id="narrative-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Como a solução foi estruturada
+          </h2>
+          <p id="detail-challenge" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Estruturar um catálogo rápido e elegante com autenticação segura e papéis separados de cliente e administrador sobre Supabase, garantindo que a gestão de produtos e encomendas funcione de forma fiável mesmo em ligações móveis.
+          </p>
+        </div>
+
+        <div class="border-t border-outline-variant pt-gutter-lg flex flex-col gap-gutter-md">
+          <h3 id="highlights-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+            Principais entregáveis
+          </h3>
+          <ul id="detail-deliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <!-- Populated by script -->
+          </ul>
+        </div>
+      </article>
+
+      <!-- Right: Tech Stack & Next Action Card -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="p-gutter-lg rounded-xl bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+          <span id="stack-kicker" data-design-text-token="label-md" class="font-label text-label-md text-secondary">STACK UTILIZADA</span>
+          <div id="detail-stack-pills" class="flex flex-wrap gap-gutter-sm">
+            <!-- Populated by script -->
+          </div>
+        </div>
+
+        <div class="p-gutter-lg rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+          <span id="cta-card-kicker" data-design-text-token="label-md" class="font-label text-label-md text-tertiary">PRÓXIMO PASSO</span>
+          <h3 id="cta-card-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+            Precisa de uma solução semelhante?
+          </h3>
+          <p id="cta-card-body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Posso desenhar e desenvolver um website, catálogo ou plataforma web adaptada ao seu negócio.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <a href="../benedito-portfolio/BeneditoPortfolio.html#contacto" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-md transition-transform duration-state-change hover:-translate-y-0.5">
+              <span id="cta-card-btn" data-design-text-token="label-md">Iniciar conversa</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Project Switcher Strip -->
+    <section aria-label="Outros projetos" class="border-t border-outline-variant pt-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span id="switcher-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">EXPLORAR OUTROS PROJETOS</span>
+        <button id="next-project-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:underline">
+          <span id="next-project-label" data-design-text-token="label-md">Próximo projeto</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+      <div id="project-switcher-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+        <!-- Populated by script -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-outline-variant bg-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <a href="../benedito-portfolio/BeneditoPortfolio.html#inicio" class="inline-flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-primary text-on-primary font-headline text-label-lg font-bold">B.</span>
+        <span class="font-label text-label-md text-on-surface">BENEDITO<span class="text-on-surface-variant">/DEV</span></span>
+      </a>
+
+      <p id="footer-copy" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+        © 2026 Benedito. Feito com intenção.
+      </p>
+
+      <a href="../benedito-portfolio/BeneditoPortfolio.html#projetos" id="footer-back" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        ← Voltar aos projetos
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const uiStrings = {
+        pt: {
+          back: 'Projetos',
+          headerLive: 'Visitar site',
+          visitLive: 'Visitar loja online',
+          visitDemo: 'Ver demonstração',
+          inDev: 'Em desenvolvimento',
+          viewCode: 'Ver código',
+          inquiry: 'Pedir orçamento',
+          copied: 'Ligação copiada para a área de transferência.',
+          roleLabel: 'PAPEL',
+          stackLabel: 'TECNOLOGIAS',
+          domainLabel: 'DOMÍNIO',
+          locationLabel: 'LOCALIZAÇÃO',
+          narrativeKicker: 'DESAFIO & ARQUITETURA',
+          narrativeHeading: 'Como a solução foi estruturada',
+          highlightsHeading: 'Principais entregáveis',
+          stackKicker: 'STACK UTILIZADA',
+          ctaKicker: 'PRÓXIMO PASSO',
+          ctaTitle: 'Precisa de uma solução semelhante?',
+          ctaBody: 'Posso desenhar e desenvolver um website, catálogo ou plataforma web adaptada ao seu negócio.',
+          ctaBtn: 'Iniciar conversa',
+          switcherLabel: 'EXPLORAR OUTROS PROJETOS',
+          nextProject: 'Próximo projeto',
+          footerCopy: '© 2026 Benedito. Feito com intenção.',
+          footerBack: '← Voltar aos projetos'
+        },
+        en: {
+          back: 'Projects',
+          headerLive: 'Visit site',
+          visitLive: 'Visit live store',
+          visitDemo: 'View live demo',
+          inDev: 'In development',
+          viewCode: 'View code',
+          inquiry: 'Request quote',
+          copied: 'Project link copied to clipboard.',
+          roleLabel: 'ROLE',
+          stackLabel: 'TECH STACK',
+          domainLabel: 'DOMAIN',
+          locationLabel: 'LOCATION',
+          narrativeKicker: 'CHALLENGE & ARCHITECTURE',
+          narrativeHeading: 'How the solution was built',
+          highlightsHeading: 'Key deliverables',
+          stackKicker: 'TECH STACK',
+          ctaKicker: 'NEXT STEP',
+          ctaTitle: 'Need a similar solution?',
+          ctaBody: 'I can design and build a website, catalog, or web platform tailored to your business.',
+          ctaBtn: 'Start a conversation',
+          switcherLabel: 'EXPLORE OTHER PROJECTS',
+          nextProject: 'Next project',
+          footerCopy: '© 2026 Benedito. Built with intent.',
+          footerBack: '← Back to projects'
+        },
+        fr: {
+          back: 'Projets',
+          headerLive: 'Voir le site',
+          visitLive: 'Visiter la boutique',
+          visitDemo: 'Voir la démo',
+          inDev: 'En développement',
+          viewCode: 'Voir le code',
+          inquiry: 'Demander un devis',
+          copied: 'Lien du projet copié dans le presse-papiers.',
+          roleLabel: 'RÔLE',
+          stackLabel: 'TECHNOLOGIES',
+          domainLabel: 'DOMAINE',
+          locationLabel: 'LOCALISATION',
+          narrativeKicker: 'DÉFI & ARCHITECTURE',
+          narrativeHeading: 'Comment la solution a été conçue',
+          highlightsHeading: 'Livrables clés',
+          stackKicker: 'STACK TECHNIQUE',
+          ctaKicker: 'PROCHAINE ÉTAPE',
+          ctaTitle: 'Besoin d’une solution similaire ?',
+          ctaBody: 'Je peux concevoir et développer un site web, un catalogue ou une plateforme adaptée à votre activité.',
+          ctaBtn: 'Démarrer une conversation',
+          switcherLabel: 'EXPLORER D’AUTRES PROJETS',
+          nextProject: 'Projet suivant',
+          footerCopy: '© 2026 Benedito. Fait avec intention.',
+          footerBack: '← Retour aux projets'
+        }
+      };
+
+      const projects = [
+        {
+          id: 'solune',
+          title: 'Solune',
+          type: { pt: '01 — COMÉRCIO ONLINE', en: '01 — E-COMMERCE', fr: '01 — E-COMMERCE' },
+          status: { pt: '● NO AR', en: '● LIVE', fr: '● EN LIGNE' },
+          statusClass: 'bg-success/15 text-success',
+          overview: {
+            pt: 'Loja online de perfumes em Angola. Plataforma de comércio eletrónico com catálogo de produtos, gestão de encomendas e área administrativa para apoiar a operação da loja.',
+            en: 'Online perfume store in Angola. E-commerce platform with product catalog, order management, and an admin area supporting daily store operations.',
+            fr: 'Boutique de parfums en ligne en Angola. Plateforme e-commerce avec catalogue de produits, gestion des commandes et espace d’administration.'
+          },
+          role: { pt: 'Desenvolvimento web & dados', en: 'Web dev & data integration', fr: 'Développement web & données' },
+          stackSummary: 'JavaScript · Supabase',
+          domain: 'soluneao.com',
+          location: 'Luanda, Angola',
+          challenge: {
+            pt: 'Estruturar um catálogo rápido e elegante com autenticação segura e papéis separados de cliente e administrador sobre Supabase, garantindo uma gestão de stock e encomendas fiável em dispositivos móveis.',
+            en: 'Architect a fast, refined catalog with secure authentication and separate customer and admin roles on Supabase, keeping inventory and order management reliable on mobile connections.',
+            fr: 'Structurer un catalogue rapide avec authentification sécurisée et séparation client/administrateur sur Supabase, tout en gardant la gestion des stocks fiable sur mobile.'
+          },
+          deliverables: {
+            pt: ['Catálogo filtrável por fragrância', 'Autenticação e RLS no Supabase', 'Painel administrativo de encomendas', 'Experiência mobile-first otimizada'],
+            en: ['Filterable fragrance catalog', 'Supabase Auth & Row-Level Security', 'Admin order management dashboard', 'Mobile-first responsive checkout'],
+            fr: ['Catalogue filtrable par parfum', 'Authentification & RLS Supabase', 'Tableau de bord administrateur', 'Expérience mobile-first optimisée']
+          },
+          stack: ['JavaScript', 'Supabase', 'Auth & RLS', 'HTML5', 'CSS3', 'Responsive UI'],
+          liveUrl: 'https://soluneao.com',
+          liveMode: 'live',
+          codeUrl: null,
+          slides: [
+            { kicker: '01 / STOREFRONT', title: 'SOLUNE / PERFUMES', subtitle: 'Vitrine editorial com catálogo filtrável e pesquisa imediata', accent: 'text-primary', symbol: 'S' },
+            { kicker: '02 / SUPABASE AUTH', title: 'CLIENTE & ADMIN', subtitle: 'Autenticação e controlo de stock em tempo real', accent: 'text-secondary', symbol: 'DB' },
+            { kicker: '03 / CHECKOUT', title: 'SOLUNEAO.COM', subtitle: 'Fluxo de compra direto pensado para mobile', accent: 'text-tertiary', symbol: '↗' }
+          ]
+        },
+        {
+          id: 'luvafrio',
+          title: 'LUVAFRIO',
+          type: { pt: '02 — PLATAFORMA WEB', en: '02 — WEB PLATFORM', fr: '02 — PLATEFORME WEB' },
+          status: { pt: '● EM DESENVOLVIMENTO', en: '● IN DEVELOPMENT', fr: '● EN DÉVELOPPEMENT' },
+          statusClass: 'bg-warning/15 text-warning',
+          overview: {
+            pt: 'Plataforma digital para empresa de refrigeração e climatização, combinando website institucional público com ferramentas administrativas internas.',
+            en: 'Digital platform for a refrigeration and HVAC company, combining a public corporate website with internal operational tools.',
+            fr: 'Plateforme numérique pour une entreprise de réfrigération et climatisation, combinant site vitrine et outils internes.'
+          },
+          role: { pt: 'Desenvolvimento web em curso', en: 'Ongoing web development', fr: 'Développement web en cours' },
+          stackSummary: 'React · Supabase',
+          domain: 'luvafrio.ao (staging)',
+          location: 'Luanda, Angola',
+          challenge: {
+            pt: 'Unificar a apresentação de serviços técnicos de climatização e o fluxo de gestão operacional numa arquitetura modular preparada para técnicos em campo.',
+            en: 'Unify technical HVAC service presentation and operational request workflows inside a modular architecture built for field technicians.',
+            fr: 'Unifier la présentation des services CVC et le suivi opérationnel dans une architecture modulaire adaptée au terrain.'
+          },
+          deliverables: {
+            pt: ['Website institucional responsivo', 'Módulo de pedidos de manutenção', 'Base de dados relacional Supabase', 'Interface modular em React'],
+            en: ['Responsive corporate website', 'Maintenance request workflow', 'Relational Supabase database', 'Modular React UI components'],
+            fr: ['Site institutionnel responsive', 'Suivi des demandes de maintenance', 'Base relationnelle Supabase', 'Composants React modulaires']
+          },
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Supabase'],
+          liveUrl: null,
+          liveMode: 'dev',
+          codeUrl: null,
+          slides: [
+            { kicker: '01 / INSTITUCIONAL', title: 'LUVAFRIO / CLIMATIZAÇÃO', subtitle: 'Apresentação clara de serviços técnicos e projetos', accent: 'text-secondary', symbol: '❄' },
+            { kicker: '02 / OPERAÇÕES', title: 'PAINEL ADMIN', subtitle: 'Gestão de pedidos e manutenção com Supabase', accent: 'text-primary', symbol: '⚙' },
+            { kicker: '03 / MOBILE', title: 'CAMPO & EQUIPA', subtitle: 'Interface adaptada para consulta rápida em obra', accent: 'text-tertiary', symbol: '↗' }
+          ]
+        },
+        {
+          id: 'sharptech',
+          title: 'SharpTech',
+          type: { pt: '03 — TECNOLOGIA', en: '03 — TECHNOLOGY', fr: '03 — TECHNOLOGIE' },
+          status: { pt: '● PUBLICADO', en: '● PUBLISHED', fr: '● PUBLIÉ' },
+          statusClass: 'bg-success/15 text-success',
+          overview: {
+            pt: 'Site institucional publicado no GitHub Pages para apresentar os serviços de desenvolvimento web e soluções digitais da SharpTech.',
+            en: 'Corporate website published on GitHub Pages to showcase SharpTech’s web development services and digital solutions.',
+            fr: 'Site institutionnel publié sur GitHub Pages pour présenter les services de développement web de SharpTech.'
+          },
+          role: { pt: 'Desenvolvimento do site institucional', en: 'Corporate site development', fr: 'Développement du site vitrine' },
+          stackSummary: 'HTML5 · CSS3 · JS',
+          domain: 'sharptech2026.github.io',
+          location: 'Luanda, Angola',
+          challenge: {
+            pt: 'Comunicar posicionamento técnico com carregamento instantâneo, animações leves e hierarquia direta sem dependências pesadas.',
+            en: 'Communicate technical positioning with instant loading, lightweight motion, and clear visual hierarchy with zero heavy runtime overhead.',
+            fr: 'Communiquer un positionnement technique avec chargement instantané et hiérarchie claire sans dépendances lourdes.'
+          },
+          deliverables: {
+            pt: ['Identidade visual web SharpTech', 'Grelha clara de serviços digitais', 'Publicação contínua no GitHub Pages', 'Código fonte aberto e documentado'],
+            en: ['SharpTech web visual identity', 'Structured digital services grid', 'Continuous GitHub Pages deployment', 'Clean open-source repository'],
+            fr: ['Identité visuelle web SharpTech', 'Grille claire de services numériques', 'Déploiement continu GitHub Pages', 'Code source ouvert']
+          },
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'],
+          liveUrl: 'https://sharptech2026.github.io/SharpTech/',
+          liveMode: 'demo',
+          codeUrl: 'https://github.com/sharptech2026/SharpTech',
+          slides: [
+            { kicker: '01 / HERO', title: 'S/', subtitle: 'Identidade visual SharpTech Digital Solutions', accent: 'text-primary', symbol: 'S/' },
+            { kicker: '02 / SERVIÇOS', title: 'WEB & SISTEMAS', subtitle: 'Grelha clara de soluções digitais', accent: 'text-secondary', symbol: '</>' },
+            { kicker: '03 / DEPLOY', title: 'GITHUB PAGES', subtitle: 'Entrega contínua e código aberto', accent: 'text-tertiary', symbol: '↗' }
+          ]
+        },
+        {
+          id: 'pizza',
+          title: 'Slice Pizza',
+          type: { pt: '04 — PIZZARIA', en: '04 — PIZZERIA', fr: '04 — PIZZERIA' },
+          status: { pt: '● NO AR', en: '● LIVE', fr: '● EN LIGNE' },
+          statusClass: 'bg-success/15 text-success',
+          overview: {
+            pt: 'Experiência de encomenda online com menu por categorias, personalização de pizzas, carrinho dinâmico e envio direto pelo WhatsApp.',
+            en: 'Online ordering experience with categorized menu, pizza customization, dynamic cart, and direct WhatsApp checkout.',
+            fr: 'Expérience de commande en ligne avec menu par catégories, personnalisation, panier dynamique et envoi WhatsApp.'
+          },
+          role: { pt: 'Menu & fluxo de encomenda', en: 'Menu & ordering flow', fr: 'Menu & parcours de commande' },
+          stackSummary: 'JavaScript · WhatsApp Flow',
+          domain: 'pizzaria-lime-omega.vercel.app',
+          location: 'Luanda, Angola',
+          challenge: {
+            pt: 'Reduzir o atrito entre escolher sabores/tamanhos e finalizar o pedido num único fluxo fluido sem backend pesado.',
+            en: 'Reduce friction between picking flavors/sizes and completing an order in one fluid flow without heavy backend overhead.',
+            fr: 'Réduire la friction entre le choix des saveurs et la validation de commande dans un parcours fluide.'
+          },
+          deliverables: {
+            pt: ['Menu filtrável por categorias', 'Personalização de tamanhos e extras', 'Carrinho com cálculo automático', 'Resumo formatado para WhatsApp'],
+            en: ['Category-filtered menu', 'Size & topping customization', 'Live cart total calculation', 'Formatted WhatsApp order message'],
+            fr: ['Menu filtrable par catégories', 'Personnalisation des tailles', 'Panier avec calcul automatique', 'Message WhatsApp pré-rempli']
+          },
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'WhatsApp API'],
+          liveUrl: 'https://pizzaria-lime-omega.vercel.app/',
+          liveMode: 'demo',
+          codeUrl: 'https://github.com/sharptech2026/pizzaria',
+          slides: [
+            { kicker: '01 / MENU', title: 'SLICE PIZZA', subtitle: 'Catálogo por categorias e tamanhos', accent: 'text-primary', symbol: 'S' },
+            { kicker: '02 / CARRINHO', title: 'PERSONALIZAÇÃO', subtitle: 'Extras, quantidades e cálculo automático', accent: 'text-warning', symbol: '+' },
+            { kicker: '03 / PEDIDO', title: 'WHATSAPP FLOW', subtitle: 'Resumo formatado pronto a enviar', accent: 'text-success', symbol: '✓' }
+          ]
+        },
+        {
+          id: 'bumba',
+          title: 'Bumba Bweh',
+          type: { pt: '05 — OURIVESARIA', en: '05 — JEWELRY', fr: '05 — BIJOUTERIE' },
+          status: { pt: '● DEMONSTRAÇÃO', en: '● DEMO', fr: '● DÉMO' },
+          statusClass: 'bg-tertiary/15 text-tertiary',
+          overview: {
+            pt: 'Site demonstrativo de ourivesaria com catálogo de joias filtrável, formulário de avaliação de peças e contacto imediato pelo WhatsApp.',
+            en: 'Jewelry showcase demo featuring a filterable catalog, piece valuation form, and instant WhatsApp contact.',
+            fr: 'Site démo de bijouterie avec catalogue filtrable, formulaire d’évaluation et contact WhatsApp immédiat.'
+          },
+          role: { pt: 'Catálogo & formulário de avaliação', en: 'Catalog & valuation form', fr: 'Catalogue & formulaire' },
+          stackSummary: 'HTML5 · CSS3 · JavaScript',
+          domain: 'bumba-bweh.vercel.app',
+          location: 'Luanda, Angola',
+          challenge: {
+            pt: 'Equilibrar estética editorial para joalharia com filtros rápidos e um formulário simples de avaliação de peças.',
+            en: 'Balance refined jewelry aesthetics with fast filtering and a straightforward piece valuation request form.',
+            fr: 'Allier esthétique joaillière, filtres rapides et formulaire d’évaluation simple.'
+          },
+          deliverables: {
+            pt: ['Coleção de ourivesaria filtrável', 'Formulário de avaliação de peças', 'Atendimento direto via WhatsApp', 'Tipografia e contraste editorial'],
+            en: ['Filterable jewelry collection', 'Piece valuation request form', 'Direct WhatsApp consultation', 'Editorial typography & contrast'],
+            fr: ['Collection filtrable', 'Formulaire d’évaluation', 'Contact direct WhatsApp', 'Typographie éditoriale']
+          },
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'UI Design'],
+          liveUrl: 'https://bumba-bweh.vercel.app/',
+          liveMode: 'demo',
+          codeUrl: 'https://github.com/sharptech2026/Bumba-bweh',
+          slides: [
+            { kicker: '01 / CATÁLOGO', title: 'BW', subtitle: 'Coleção de ourivesaria com filtros', accent: 'text-tertiary', symbol: 'BW' },
+            { kicker: '02 / AVALIAÇÃO', title: 'FORMULÁRIO', subtitle: 'Submissão de peças para orçamento', accent: 'text-primary', symbol: '✦' },
+            { kicker: '03 / CONTACTO', title: 'LUANDA', subtitle: 'Atendimento direto via WhatsApp', accent: 'text-secondary', symbol: '↗' }
+          ]
+        },
+        {
+          id: 'sovip',
+          title: 'SoVIP Travel',
+          type: { pt: '06 — VIAGENS', en: '06 — TRAVEL', fr: '06 — VOYAGES' },
+          status: { pt: '● DEMONSTRAÇÃO', en: '● DEMO', fr: '● DÉMO' },
+          statusClass: 'bg-tertiary/15 text-tertiary',
+          overview: {
+            pt: 'Site demonstrativo de agência de viagens com pesquisa de pacotes, destinos em destaque e reservas iniciadas pelo WhatsApp.',
+            en: 'Travel agency demo website with package search, featured destinations, and WhatsApp-initiated bookings.',
+            fr: 'Site démo d’agence de voyages avec recherche de forfaits, destinations vedettes et réservations WhatsApp.'
+          },
+          role: { pt: 'Pesquisa de pacotes & reserva', en: 'Package search & booking flow', fr: 'Recherche & réservation' },
+          stackSummary: 'HTML5 · CSS3 · JavaScript',
+          domain: 'sovip.vercel.app',
+          location: 'Luanda, Angola',
+          challenge: {
+            pt: 'Organizar múltiplos destinos e pacotes turísticos numa interface de pesquisa intuitiva e responsiva.',
+            en: 'Organize multiple destinations and travel packages into an intuitive, responsive search interface.',
+            fr: 'Organiser plusieurs destinations et forfaits dans une interface de recherche intuitive et responsive.'
+          },
+          deliverables: {
+            pt: ['Pesquisa e filtragem de pacotes', 'Cartões de destinos em destaque', 'Reserva rápida via WhatsApp', 'Layout responsivo multi-dispositivo'],
+            en: ['Package search & filtering', 'Featured destination cards', 'Quick WhatsApp booking flow', 'Multi-device responsive layout'],
+            fr: ['Recherche et filtrage', 'Cartes destinations vedettes', 'Réservation rapide WhatsApp', 'Mise en page responsive']
+          },
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'Travel UI'],
+          liveUrl: 'https://sovip.vercel.app/',
+          liveMode: 'demo',
+          codeUrl: null,
+          slides: [
+            { kicker: '01 / PESQUISA', title: 'SoVIP', subtitle: 'Motor de filtragem de pacotes de viagem', accent: 'text-tertiary', symbol: '✈' },
+            { kicker: '02 / DESTINOS', title: 'ANGOLA & MUNDO', subtitle: 'Cartões de destinos em destaque', accent: 'text-secondary', symbol: '★' },
+            { kicker: '03 / RESERVA', title: 'WHATSAPP', subtitle: 'Reserva rápida com dados pré-preenchidos', accent: 'text-primary', symbol: '↗' }
+          ]
+        }
+      ];
+
+      let currentLang = 'pt';
+      let currentProjectIdx = 0;
+      let currentSlideIdx = 0;
+
+      const els = {
+        backLabel: document.getElementById('ui-back-label'),
+        headerLiveCta: document.getElementById('header-live-cta'),
+        headerLiveLabel: document.getElementById('header-live-label'),
+        detailType: document.getElementById('detail-type'),
+        detailStatus: document.getElementById('detail-status'),
+        detailTitle: document.getElementById('detail-title'),
+        detailOverview: document.getElementById('detail-overview'),
+        actionLiveBtn: document.getElementById('action-live-btn'),
+        actionLiveLabel: document.getElementById('action-live-label'),
+        actionCodeBtn: document.getElementById('action-code-btn'),
+        actionCodeLabel: document.getElementById('action-code-label'),
+        actionInquiryLabel: document.getElementById('action-inquiry-label'),
+        actionShareBtn: document.getElementById('action-share-btn'),
+        shareFeedback: document.getElementById('share-feedback'),
+        attrRoleLabel: document.getElementById('attr-role-label'),
+        attrRoleVal: document.getElementById('attr-role-val'),
+        attrStackLabel: document.getElementById('attr-stack-label'),
+        attrStackVal: document.getElementById('attr-stack-val'),
+        attrDomainLabel: document.getElementById('attr-domain-label'),
+        attrDomainVal: document.getElementById('attr-domain-val'),
+        attrLocationLabel: document.getElementById('attr-location-label'),
+        attrLocationVal: document.getElementById('attr-location-val'),
+        galleryKicker: document.getElementById('gallery-kicker'),
+        galleryCounter: document.getElementById('gallery-counter'),
+        galleryPrev: document.getElementById('gallery-prev'),
+        galleryNext: document.getElementById('gallery-next'),
+        gallerySymbol: document.getElementById('gallery-symbol'),
+        galleryTitle: document.getElementById('gallery-title'),
+        galleryCaption: document.getElementById('gallery-caption'),
+        galleryThumbnails: document.getElementById('gallery-thumbnails'),
+        narrativeKicker: document.getElementById('narrative-kicker'),
+        narrativeHeading: document.getElementById('narrative-heading'),
+        detailChallenge: document.getElementById('detail-challenge'),
+        highlightsHeading: document.getElementById('highlights-heading'),
+        detailDeliverables: document.getElementById('detail-deliverables'),
+        stackKicker: document.getElementById('stack-kicker'),
+        detailStackPills: document.getElementById('detail-stack-pills'),
+        ctaKicker: document.getElementById('cta-card-kicker'),
+        ctaTitle: document.getElementById('cta-card-title'),
+        ctaBody: document.getElementById('cta-card-body'),
+        ctaBtn: document.getElementById('cta-card-btn'),
+        switcherLabel: document.getElementById('switcher-label'),
+        nextProjectBtn: document.getElementById('next-project-btn'),
+        nextProjectLabel: document.getElementById('next-project-label'),
+        switcherGrid: document.getElementById('project-switcher-grid'),
+        footerCopy: document.getElementById('footer-copy'),
+        footerBack: document.getElementById('footer-back')
+      };
+
+      function renderSlide(idx) {
+        const proj = projects[currentProjectIdx];
+        const slides = proj.slides;
+        currentSlideIdx = (idx + slides.length) % slides.length;
+        const slide = slides[currentSlideIdx];
+
+        els.galleryKicker.textContent = slide.kicker;
+        els.galleryCounter.textContent = `${currentSlideIdx + 1} / ${slides.length}`;
+        els.gallerySymbol.textContent = slide.symbol;
+        els.gallerySymbol.className = `font-display text-headline-lg-mobile md:text-headline-lg ${slide.accent}`;
+        els.galleryTitle.textContent = slide.title;
+        els.galleryCaption.textContent = slide.subtitle;
+
+        els.galleryThumbnails.innerHTML = slides.map((s, i) => `
+          <button
+            type="button"
+            data-slide-idx="${i}"
+            class="p-3 rounded-lg border text-left transition-colors duration-state-change ${i === currentSlideIdx ? 'bg-surface-container-high border-primary text-on-surface' : 'bg-surface-container border-outline-variant text-on-surface-variant hover:border-outline'}"
+          >
+            <span class="block font-label text-label-sm ${s.accent}">${s.kicker}</span>
+            <span class="block font-title text-title-md mt-0.5 truncate">${s.title}</span>
+          </button>
+        `).join('');
+
+        els.galleryThumbnails.querySelectorAll('[data-slide-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => renderSlide(Number(btn.dataset.slideIdx)));
+        });
+      }
+
+      function renderProject() {
+        const proj = projects[currentProjectIdx];
+        const t = uiStrings[currentLang];
+
+        document.documentElement.lang = currentLang;
+        document.title = `${proj.title} — ${t.back} | Benedito`;
+
+        els.backLabel.textContent = t.back;
+        els.headerLiveLabel.textContent = t.headerLive;
+        els.actionInquiryLabel.textContent = t.inquiry;
+        els.actionCodeLabel.textContent = t.viewCode;
+        els.attrRoleLabel.textContent = t.roleLabel;
+        els.attrStackLabel.textContent = t.stackLabel;
+        els.attrDomainLabel.textContent = t.domainLabel;
+        els.attrLocationLabel.textContent = t.locationLabel;
+        els.narrativeKicker.textContent = t.narrativeKicker;
+        els.narrativeHeading.textContent = t.narrativeHeading;
+        els.highlightsHeading.textContent = t.highlightsHeading;
+        els.stackKicker.textContent = t.stackKicker;
+        els.ctaKicker.textContent = t.ctaKicker;
+        els.ctaTitle.textContent = t.ctaTitle;
+        els.ctaBody.textContent = t.ctaBody;
+        els.ctaBtn.textContent = t.ctaBtn;
+        els.switcherLabel.textContent = t.switcherLabel;
+        els.nextProjectLabel.textContent = t.nextProject;
+        els.footerCopy.textContent = t.footerCopy;
+        els.footerBack.textContent = t.footerBack;
+
+        els.detailType.textContent = proj.type[currentLang];
+        els.detailStatus.textContent = proj.status[currentLang];
+        els.detailStatus.className = `px-3 py-1 rounded-full font-label text-label-sm ${proj.statusClass}`;
+        els.detailTitle.textContent = proj.title;
+        els.detailOverview.textContent = proj.overview[currentLang];
+        els.detailChallenge.textContent = proj.challenge[currentLang];
+        els.attrRoleVal.textContent = proj.role[currentLang];
+        els.attrStackVal.textContent = proj.stackSummary;
+        els.attrDomainVal.textContent = proj.domain;
+        els.attrLocationVal.textContent = proj.location;
+
+        if (proj.liveUrl) {
+          els.headerLiveCta.href = proj.liveUrl;
+          els.headerLiveCta.removeAttribute('hidden');
+          els.actionLiveBtn.href = proj.liveUrl;
+          els.actionLiveBtn.removeAttribute('hidden');
+          els.actionLiveLabel.textContent = proj.liveMode === 'live' ? t.visitLive : t.visitDemo;
+        } else {
+          els.headerLiveCta.setAttribute('hidden', '');
+          els.actionLiveBtn.setAttribute('hidden', '');
+        }
+
+        if (proj.codeUrl) {
+          els.actionCodeBtn.href = proj.codeUrl;
+          els.actionCodeBtn.removeAttribute('hidden');
+        } else {
+          els.actionCodeBtn.setAttribute('hidden', '');
+        }
+
+        els.detailDeliverables.innerHTML = proj.deliverables[currentLang].map((item) => `
+          <li class="p-3 rounded-lg bg-surface-container-low border border-outline-variant flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">${item}</span>
+          </li>
+        `).join('');
+
+        els.detailStackPills.innerHTML = proj.stack.map((tech) => `
+          <span data-design-text-token="label-sm" class="px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface">${tech}</span>
+        `).join('');
+
+        els.switcherGrid.innerHTML = projects.map((p, i) => `
+          <button
+            type="button"
+            data-proj-idx="${i}"
+            class="p-3 rounded-lg border text-left transition-colors duration-state-change ${i === currentProjectIdx ? 'bg-surface-container-high border-primary text-on-surface' : 'bg-surface-container border-outline-variant text-on-surface-variant hover:border-outline hover:text-on-surface'}"
+          >
+            <span class="block font-label text-label-sm ${i === currentProjectIdx ? 'text-primary' : 'text-on-surface-variant'}">0${i + 1}</span>
+            <span class="block font-title text-title-md truncate mt-0.5">${p.title}</span>
+          </button>
+        `).join('');
+
+        els.switcherGrid.querySelectorAll('[data-proj-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentProjectIdx = Number(btn.dataset.projIdx);
+            currentSlideIdx = 0;
+            renderProject();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        renderSlide(currentSlideIdx);
+      }
+
+      document.querySelectorAll('.language-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentLang = btn.dataset.language;
+          document.querySelectorAll('.language-option').forEach((b) => {
+            const active = b.dataset.language === currentLang;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = `language-option px-2.5 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change ${active ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:text-on-surface'}`;
+          });
+          renderProject();
+        });
+      });
+
+      els.galleryPrev.addEventListener('click', () => renderSlide(currentSlideIdx - 1));
+      els.galleryNext.addEventListener('click', () => renderSlide(currentSlideIdx + 1));
+
+      els.nextProjectBtn.addEventListener('click', () => {
+        currentProjectIdx = (currentProjectIdx + 1) % projects.length;
+        currentSlideIdx = 0;
+        renderProject();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      els.actionShareBtn.addEventListener('click', async () => {
+        const t = uiStrings[currentLang];
+        const shareUrl = projects[currentProjectIdx].liveUrl || window.location.href;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareUrl);
+          }
+        } catch (err) {
+          // Ignore clipboard errors in sandboxed iframes
+        }
+        els.shareFeedback.textContent = t.copied;
+        els.shareFeedback.removeAttribute('hidden');
+        setTimeout(() => els.shareFeedback.setAttribute('hidden', ''), 2600);
+      });
+
+      renderProject();
+    })();
+  </script>
+
+
+</body></html>
